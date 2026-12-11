@@ -8,16 +8,83 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f8f6ef;color:#20221f;font:17px/1.55 Arial,sans-serif;--red:#b63419}main,header,footer{width:min(88%,1210px);margin:auto}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--red)}header,footer,nav,.links,figure figcaption{display:flex;align-items:center;justify-content:space-between}header{height:90px;border-bottom:1px solid #c7c6bb}nav,.links{gap:32px;font-size:15px}.logo{font:bold 30px Georgia;letter-spacing:-3px}.logo span,em,.num{color:var(--red)}.hero{position:relative;padding:clamp(84px,9vw,140px) 0;isolation:isolate}.label,.num,time,figcaption{font:12px/1.6 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}.label{display:flex;align-items:center;gap:12px}.label:before{content:'';background:var(--red);width:9px;height:9px;border-radius:50%}h1,h2,h3,summary{font:400 1em/1.03 Georgia,serif;letter-spacing:-.045em;margin:0}h1{font-size:min(7.5vw,103px);margin:26px 0 30px}p{color:#51534c;margin:0}.hero p{max-width:480px;width:47%;font-size:clamp(18px,1.5vw,21px)}.links{justify-content:start;margin-top:35px}.button{background:#242521;color:white;padding:14px 22px;border-radius:30px}.button:hover{background:var(--red);color:white}.external{border-bottom:1px solid;padding:4px 0}figure{position:absolute;right:-3%;width:51%;top:50%;transform:translateY(-50%);margin:0;z-index:-1}canvas{width:100%;display:block}figcaption{margin:0 10%;color:#736e62;font-size:10px}section{border-top:1px solid;padding:42px 0 88px;display:grid;grid-template-columns:31% 1fr}h2{font-size:clamp(32px,3vw,44px)}details,article{border-bottom:1px solid #ccc9bd;padding:26px 0}details:first-child,article:first-child{padding-top:0}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:22px;font-size:clamp(25px,2.4vw,36px)}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;font:24px Arial}details[open] summary:after{content:'−'}details p{margin:18px 5% 0 39px;max-width:620px}.tech{font:13px/1.7 monospace;color:var(--red)}article{display:flex;justify-content:space-between;gap:16px}h3{font-size:27px;margin-bottom:8px}time{white-space:nowrap}footer{border-top:1px solid;padding:42px 0 60px}footer a{font:italic 32px Georgia;color:var(--red)}
 @media(max-width:800px){header{height:72px}nav{gap:16px;font-size:14px}.hero{padding:60px 0 36px}h1{font-size:11.5vw}.hero p{width:100%}figure{position:static;width:100%;max-width:460px;margin:12px auto 0;transform:none}section{display:block;padding:32px 0 58px}h2{margin-bottom:36px}article,footer{display:block}time{display:block;margin-top:10px}footer a{display:block;margin-top:14px;font-size:26px}.links{gap:22px}summary{gap:12px}details p{margin-left:28px}.label{font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--rule:#cecbbf;--wash:#efede4;--ink:#22251f}button,input,select{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;padding:0}button:hover{color:var(--red)}:focus-visible{outline:2px solid #14655d;outline-offset:4px}button:disabled{opacity:.42;cursor:default}
+.hero{padding:clamp(75px,7vw,107px) 0}.hero .label{letter-spacing:.06em}.hero p{max-width:540px}
+#lab{display:block}.labhead,.between,.actions,.modes,.examples{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.labhead,.between{justify-content:space-between}.labhead{margin-bottom:26px}.modes{gap:7px}.modes a,.chip{font-size:14px;padding:9px 16px;border:1px solid var(--rule);border-radius:24px}.modes a:hover,.chip:hover{border-color:var(--red)}.modes a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+.panel{border:1px solid var(--rule);padding:clamp(20px,3vw,44px);background:#fcfbf6}.panel[hidden]{display:none}.panel h3{font-size:clamp(30px,3.2vw,48px);margin:8px 0 15px}.panel h4{font:normal clamp(23px,2.1vw,30px)/1.13 Georgia;letter-spacing:-.03em;margin:12px 0}.panel p{font-size:16px;max-width:67ch}.panel .fine,.fine{font:14px/1.5 Arial;color:#57584f}.split{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,3vw,54px);align-items:center;margin-top:28px}.gridpaper{background-color:#f5f2e9;background-image:radial-gradient(#d7d2c4 .8px,transparent 1px);background-size:13px 13px;border:1px solid #dedacc}.nodes{position:relative;display:grid;grid-template-columns:repeat(3,28%);justify-content:space-between;grid-template-rows:repeat(3,1fr);align-items:center;min-height:290px;padding:0 3%}.wires{position:absolute;inset:0 3%;width:94%;height:100%;pointer-events:none}.node{position:relative;z-index:1;min-height:64px;background:#fcfbf6;border:1px solid #8a897d;border-radius:4px;font-size:15px;line-height:1.15;padding:6px;overflow-wrap:anywhere}.node small{font:11px monospace;display:block;margin-bottom:5px;color:var(--red)}.node[aria-pressed=true],.stage[aria-pressed=true] b{color:white;background:var(--red);border-color:var(--red)}.node[aria-pressed=true] small{color:white}.node:hover{border-color:var(--red)}.note{border-top:1px solid var(--rule);margin-top:20px;padding-top:16px}.note a,.story a,.cite{color:var(--red);text-decoration:underline;text-underline-offset:3px}.panel .num{color:var(--red)}
+.rail{display:flex;position:relative;justify-content:space-between;margin:32px 0 24px}.rail:before,.progress{content:"";position:absolute;left:8.33%;top:19px;height:2px;background:var(--rule);width:83.34%}.progress{background:var(--red);transition:width .6s;width:0}.stage{z-index:1;flex:1;font-size:14px;line-height:1.2}.stage b{font:14px/38px monospace;display:block;width:40px;height:40px;background:#fcfbf6;border:1px solid var(--rule);border-radius:50%;margin:0 auto 10px}.stage.done b{color:var(--red);border-color:var(--red)}
+.sample{padding:26px;min-height:210px;display:grid;align-content:center}.sheet{background:#fffef9;padding:20px;box-shadow:0 2px 6px #30271716;max-width:390px;margin:auto;width:100%;border:1px solid var(--rule);font:15px/1.55 monospace;animation:arrive .4s ease-out}.sheet .num{display:block;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px}.sheet mark,mark{background:#f9ddc9;color:#712313}.sheet i{display:inline-block;background:var(--red);width:3%;margin-right:1%;vertical-align:middle}.actions{margin-top:22px}.panel .button{font-size:15px;padding:11px 20px}.actions .chip{padding:10px 15px}.examples{gap:7px;margin-top:12px}.examples .chip{padding:6px 11px;font-size:13px}.query{display:flex;gap:8px;max-width:860px;margin-top:20px}.query input{flex:1;min-width:0}.panel input,.panel select{background:#fffef9;border:1px solid #aaa89e;border-radius:4px;padding:10px;font-size:16px;width:100%}.answer{background:var(--wash);padding:22px;align-self:start}.answer p{font:23px/1.35 Georgia;letter-spacing:-.02em;color:var(--ink);margin:15px 0}.rank{border-top:1px solid var(--rule);padding:14px 0;scroll-margin-top:30px}.rank p{font-size:15px;margin-top:5px}.rank:target,.rank:focus{background:#fff0dd}.rank b{font-weight:500}.results{align-items:start;grid-template-columns:1fr 1.25fr}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fields label{font-size:14px}.fields input,.fields select{display:block;margin-top:5px}.meterbox{background:var(--wash);padding:25px}.big{font:clamp(38px,4vw,59px) Georgia;letter-spacing:-.05em}.bar{height:20px;display:flex;margin:16px 0 20px;background:#d6d3c8}.bar span{transition:width .25s}.bar span:first-child,.sw1{background:var(--red)}.bar span:nth-child(2),.sw2{background:#28655e}.bar span:nth-child(3),.sw3{background:#9e8251}.meterbox .between{font-size:15px;margin:6px 0}.key{display:inline-block;width:10px;height:10px;margin-right:8px}.meterbox strong{font-weight:500}.meterbox p{margin-top:16px}.story p{margin-left:0;max-width:66ch}.story summary{line-height:1.14}.story .num{display:block;margin-bottom:10px}.story summary:after{flex:none}.eyeline{font:12px monospace;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
+@media(max-width:930px){.split{grid-template-columns:1fr}.labhead{align-items:start;flex-direction:column}.panel p{max-width:none}.hero .label{max-width:46%}.hero .links{gap:16px}}
+@media(max-width:800px){.hero .label{max-width:none}.labhead h2{margin-bottom:5px}.labhead{margin-bottom:18px}.modes{display:grid;width:100%;grid-template-columns:1fr 1fr}.modes a{text-align:center}.hero{padding:46px 0 30px}.node{font-size:13px}.hero p{width:100%}nav{gap:13px}#journal h2{margin-bottom:28px}}
+@media(max-width:590px){main,header,footer{width:91%}nav{gap:12px;font-size:13px}nav a:last-child{display:none}.panel{padding:18px 14px}.panel p{font-size:15px}.nodes{padding:0 1%;margin:0 -6px;min-height:260px;grid-template-columns:repeat(3,30%)}.wires{inset:0 1%;width:98%}.node{font-size:12px;padding:3px;min-height:58px}.modes a{padding:8px 4px;font-size:13px}.stage{font-size:11px}.stage b{width:32px;height:32px;line-height:30px}.rail:before,.progress{top:15px}.rail{margin:23px -7px 12px}.sample,.meterbox,.answer{padding:15px}.sheet{font-size:13px;padding:14px}.query{flex-wrap:wrap}.query input{flex-basis:100%}.fields{gap:10px}.fields label{font-size:13px}.fields select{padding:10px 4px}.hero .label{font-size:10px}.answer p{font-size:21px}.hero .links{font-size:14px}.hero .button{padding:13px 16px}.story summary{font-size:24px}summary{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
 </style>
-<header><a class="logo" href="#" aria-label="Home">NB<span>.</span></a><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(90deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></header>
+<header><a class="logo" href="#" aria-label="Home">NB<span>.</span></a><nav><a href="#lab">AI Lab</a><a href="#work">Work</a><a href="#journal">Journal</a><a href="#experience">Experience</a><a href="#contact">Contact <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(90deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></header>
 <main>
 <div class="hero">
-<div class="label">AI Engineer &nbsp; / &nbsp; Luxembourg</div>
+<div class="label">AI Engineer · Enterprise AI Systems &amp; Architecture</div>
 <h1>Nairit<br><em>Bandyopadhyay</em></h1>
-<p>I build AI systems that help people search and read complex documents while keeping sensitive data inside their organisation.</p>
-<div class="links"><a class="button" href="#work">Explore my work ↓</a><a class="external" href="https://www.linkedin.com/in/nairitbandy/">LinkedIn <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(0deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+<p>Based in Luxembourg, I build private, multilingual AI systems that help teams in regulated industries find answers in complex documents and verify the evidence.</p>
+<div class="links"><a class="button" href="#lab">Explore the AI Lab ↓</a><a class="external" href="https://www.linkedin.com/in/nairitbandy/">LinkedIn <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(0deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
 <figure><canvas width="1500" height="1180" aria-label="A mathematical landscape drawn with vermilion contour lines"></canvas><figcaption><span>Fig. 01 &nbsp; / &nbsp; Signal landscape</span><span>+ &nbsp; + &nbsp; +</span></figcaption></figure>
 </div>
+<section id="lab" aria-labelledby="labTitle">
+<div class="labhead"><h2 id="labTitle">AI Lab</h2><div class="modes" aria-label="Lab views">
+<a href="#architecture">Architecture</a><a href="#pipeline">Pipeline</a><a href="#retrieval">RAG playground</a><a href="#memory">GPU memory</a>
+</div></div>
+<div class="panel" id="architecture">
+<div class="num">01 / Interactive system map</div>
+<h3>Inside a document AI platform</h3>
+<p>Follow the arrows from a file to a search result or a cited answer. Select a component to see what it does and where it can fail.</p>
+<div class="split">
+<div class="gridpaper nodes" id="nodes">
+<svg class="wires" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+<defs><marker id="tip" markerWidth="6" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 5 3 0 6Z" fill="#806b56"/></marker></defs>
+<path d="M150 250H88" fill="none" stroke="#806b56" stroke-width="1.45" marker-end="url(#tip)"/>
+<g fill="none" stroke="#806b56" stroke-width="1.45" marker-end="url(#tip)"><path d="M42 50H104"/><path d="M150 50H212"/><path d="M258 50V150H196"/><path d="M258 150V212"/><path d="M258 250H196"/></g>
+<circle cx="258" cy="150" r="3" fill="#b63419"/>
+</svg></div>
+<div id="component" aria-live="polite"></div></div>
+<div class="note between"><span class="fine">Illustrative architecture · Two independent search paths</span><a href="#pipeline">Follow a document ↓</a></div>
+</div>
+<div class="panel" id="pipeline" hidden>
+<div class="num">02 / Animated walkthrough</div>
+<h3>From a scan to a cited answer</h3>
+<p>Who approved the Harbor project? Trace one fictional memo through six stages. Play the sequence or select any stage.</p>
+<div class="rail" id="rail"><span class="progress" id="progress"></span></div>
+<div class="split"><div class="gridpaper sample" id="sample"></div><div><div id="steptext" aria-live="polite"></div>
+<div class="actions"><button id="play" class="button">Play sequence</button><button id="prev" class="chip">Back</button><button id="next" class="chip">Next</button></div></div></div>
+<div class="note between"><span class="fine">Simulated stages · Illustrative vectors and model output</span><a href="#retrieval">Search the case files ↓</a></div>
+</div>
+<div class="panel" id="retrieval" hidden>
+<div class="num">03 / RAG playground</div><h3>Which passage supports the answer?</h3>
+<p>Ask about the fictional Harbor project. Your browser ranks six passages and quotes the strongest match. This demo uses local text matching and a small synonym list, with no live language model.</p>
+<form class="query" id="ask"><input id="question" aria-label="Question about the Harbor project" maxlength="220" required value="Who approved the Harbor project?"><button class="button">Search</button></form>
+<div class="examples" id="examples"><button class="chip">Who approved it?</button><button class="chip">What was the budget?</button><button class="chip">Why was delivery delayed?</button><button class="chip">When is the review?</button></div>
+<div class="split results"><div class="answer" id="answer" aria-live="polite"></div><div><div class="between"><div class="num">Ranked passages</div><label class="fine"><input type="checkbox" style="width:auto" id="syn" checked> Include synonyms</label></div><div id="matches"></div></div></div>
+<div class="note fine">The score counts distinct matching query terms. Common words and the project name are ignored. Switch synonyms off to see what happens when “approved” and “signed off” no longer match. <button id="showall" class="cite">View all six passages</button></div>
+</div>
+<div class="panel" id="memory" hidden>
+<div class="num">04 / Inference calculator</div><h3>Will the model fit?</h3>
+<p>Estimate GPU memory for inference on one device. Try doubling context length or running more conversations in parallel.</p>
+<div class="split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+<form id="inputs" class="fields">
+<label>Parameters (billions)<input type="number" id="params" value="8" min=".01" max="2000" step="any" required></label>
+<label>Weight precision<select id="bits"><option value="16">16-bit</option><option value="8">8-bit</option><option value="4" selected>4-bit</option></select></label>
+<label>Tokens per sequence<input type="number" id="tokens" min="1" max="4194304" value="8192" required></label>
+<label>Parallel sequences<input type="number" id="batch" min="1" max="2048" value="4" required></label>
+<label>Layers<input type="number" id="layers" min="1" max="512" value="32" required></label>
+<label>KV heads<input type="number" id="heads" min="1" max="512" value="8" required></label>
+<label>Head dimension<input type="number" id="dim" min="1" max="4096" value="128" required></label>
+<label>KV cache precision<select id="kv"><option value="16">16-bit</option><option value="8">8-bit</option></select></label>
+<label>Extra memory (GiB)<input type="number" id="extra" value="2" min="0" max="4096" step="any" required></label>
+<label>Available GPU (GiB)<input type="number" id="gpu" value="24" min=".1" max="4096" step="any" required></label>
+<button type="reset" class="chip">Reset example</button></form>
+<div class="meterbox" id="meter" aria-live="polite"></div></div>
+<div class="note fine">Illustrative dense transformer with full attention. Weight bytes = parameter count × bits per weight ÷ 8. KV cache = 2 × layers × KV heads × head dimension × tokens × sequences × bytes per cache value. Both are divided by 2³⁰ for GiB. Set extra memory for runtime buffers, quantisation metadata and other overhead. Actual usage varies by engine. Changing parameter count leaves the other architecture inputs unchanged.</div>
+</div>
+</section>
 <section id="work"><h2>Selected work</h2><div>
 <h3 style="font-size:clamp(32px,3.8vw,52px);line-height:1.08;max-width:24ch">Enterprise AI &amp; Document Intelligence Platform</h3>
 <p style="max-width:62ch;margin:20px 0 8px">I helped build a platform for teams reviewing sensitive case files. Reviewers can look up an exact reference, ask a question in their own words and check the supporting passages without sending documents outside the organisation.</p>
@@ -39,6 +106,23 @@
 <details><summary><span class="num">06</span>Monitoring &amp; tracing</summary>
 <p>When an answer looks wrong, the first question is whether the system found the right passage. Traces help separate retrieval problems from issues with the generated answer. Dashboards track search and transcription service health separately.</p>
 <p class="tech">Phoenix · Grafana · Distributed tracing</p></details>
+</div></section>
+<section id="journal"><h2>Engineering journal</h2><div>
+<details class="story" id="note-search"><summary><span><span class="num">01 / Retrieval</span>When an exact match beats a clever one</span></summary>
+<p>Imagine looking for two invoices, HB-107 and HB-170. They name the same supplier and describe the same work. A vector search can put both near the top because their meanings are almost identical. For the person checking a payment, those two digits make all the difference.</p>
+<p>I start by asking what the reviewer already knows. For a known identifier I keep the original string and offer an exact field lookup. For a question like “What held up the shipment?” I want passages that mention a delayed delivery even if they never use the word “shipment”.</p>
+<p>I test these paths separately. For the invoice, the first result must contain the right identifier. For the delay, I check whether the passage explaining the cause appears in the first few results. A single average score can hide a failure in either task.</p>
+<p><a href="#retrieval">Try the vocabulary mismatch in the playground</a></p></details>
+<details class="story" id="note-citations"><summary><span><span class="num">02 / Document AI</span>A citation is only as good as the page behind it</span></summary>
+<p>A table cell says “45”. The heading says “days”, and the row says “payment terms”. Split those three pieces apart and a model can quote the right number while answering the wrong question.</p>
+<p>For tables, I prefer a searchable representation that repeats column headings alongside each row. I keep an untouched copy of the extraction with the document version, page and region. That gives search enough context and lets the reader inspect the original.</p>
+<p>My simplest acceptance test starts at the other end. Open a citation, hide the generated answer and ask a colleague to reconstruct it using only the highlighted evidence. If they need to hunt for a heading on another page, the passage needs more context.</p>
+<p><a href="#pipeline">Follow a source reference through the pipeline</a></p></details>
+<details class="story" id="note-memory"><summary><span><span class="num">03 / Local inference</span>The model fits. Then a second user arrives.</span></summary>
+<p>Loading the weights is only the first memory test. While a language model generates text, it stores keys and values from earlier tokens so it can reuse them. With full attention, this cache grows with the number of active tokens.</p>
+<p>Take the calculator’s example. At 32 layers, eight key/value heads, 128 values per head and 16-bit cache precision, each token needs 128 KiB. One 8,192-token conversation needs 1 GiB of cache. Four independent conversations need 4 GiB, even though they share the model weights.</p>
+<p>Before choosing a context limit I test a long prompt with several users active, then measure peak memory and time to first token. I leave room for runtime buffers and repeat the test after changing the inference engine.</p>
+<p><a href="#memory">Change the number of parallel conversations</a></p></details>
 </div></section>
 <section id="experience"><h2>Experience</h2><div>
 <article><div><h3>PwC Luxembourg</h3><p>Senior Associate, Data Analytics &amp; AI · Luxembourg</p></div><time>2023 – Present</time></article>
@@ -66,4 +150,89 @@ for(let i=0;i<106;i++){
  c.fillStyle='#f8f6ef';c.stroke();c.lineTo(489+y*85,465);c.lineTo(22+y*85,465);c.fill();
 }
 </script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const views=['architecture','pipeline','retrieval','memory'];
+const nodes=[
+['Ingestion','1 / 1','Collect the files','A connector gathers reports and email attachments. It records a stable source ID and a file fingerprint so a retry can recognise the same version.','Two attachments can share a filename. Preserve both source references even if the contents match.'],
+['Extraction','1 / 2','Read each page','The extractor keeps native text where it is readable and runs OCR on scanned pages. It keeps page boundaries alongside the text.','A mixed PDF can contain the same line twice. Check for overlap between embedded text and OCR output.'],
+['Search index','1 / 3','Store text and meaning','The indexing path stores searchable words. A second job groups text into passages and embeds them, keeping links back to the original page.','If the source changes, stale vectors can point to the wrong passage. Track the document version with each result.'],
+['Keyword search','2 / 2','Find a known reference','This path matches words and identifiers and returns highlighted excerpts. A reviewer looking up HB-107 can go straight to the matching record.','Punctuation matters in a reference. Test exact identifiers separately from ordinary text queries.'],
+['Vector search','3 / 3','Find related passages','The question becomes a vector. The search service retrieves passages with similar meaning, even when the wording differs.','A nearest neighbour always exists in a populated index. It may still be irrelevant to the question.'],
+['Reranking','3 / 2','Compare the candidates','An optional reranker looks at the question and each candidate together, then reorders the shortlist.','Reranking cannot recover a passage that never made the shortlist. Check initial retrieval first.'],
+['Local model','3 / 1','Answer with sources','The model receives the question and selected passages. Source labels give the reader a way to check the answer against the original.','A valid citation can still point to weak evidence. Check whether the quoted passage actually supports the claim.']
+];
+function pick(i){
+ const n=nodes[i];
+ document.querySelectorAll('.node').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('component').innerHTML='<div class="num">Component 0'+(i+1)+' / 07</div><h4>'+n[2]+'</h4><p>'+n[3]+'</p><div class="note"><div class="num">What I check</div><p style="margin-top:7px">'+n[4]+'</p></div>'
+}
+nodes.forEach(([name,pos],i)=>{const b=document.createElement('button');b.className='node';b.style.gridArea=pos;b.innerHTML='<small>0'+(i+1)+'</small>'+name;b.onclick=()=>pick(i);$('nodes').append(b)});pick(2);
+const docs=[
+['Approval memo','p. 2','Mira Sen signed off on the Harbor project on 14 May.'],
+['Finance note','p. 1','The Harbor spending limit is €48,000, including installation.'],
+['Logistics email','p. 1','Delivery was delayed by two weeks because the supplier needed a replacement part.'],
+['Meeting minutes','p. 3','The next project review is scheduled for 18 June.'],
+['Purchase order','p. 1','Order HB-107 covers twelve reading stations and two spare units.'],
+['Site plan','p. 4','The installation site is the east wing of the Harbor library.']
+];
+const stages=[
+['Ingest','Register the memo','A fictional approval memo arrives as a two-page scan. Its identifier stays with every passage created from it.','HB-107 / Incoming file','Harbor · Approval memo<br>2 scanned pages<br>Received 15 May'],
+['Read','Recover the text','Optical character recognition converts the scan into text. Page numbers stay attached so the result can be checked.','OCR / Page 2','<span style="color:#737466">Decision recorded.</span><br>'+docs[0][2]+'<br><span style="color:#737466">Filed for review.</span>'],
+['Split','Keep a complete thought','The passage keeps the person, decision and date together. Splitting after the name would make the evidence harder to interpret.','Passage 02 / Page 2','<mark>'+docs[0][2]+'</mark>'],
+['Embed','Represent the passage','A model encodes the passage as a vector. The bars illustrate a few dimensions. The text and source reference are stored alongside it.','Vector / Illustration','<div aria-hidden="true">'+[9,22,44,19,32,28,12,56,31,14,24,41,12,32,6,40,18,8,56,32,16,10,24,12].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div>Memo · Page 2 · Passage 02'],
+['Retrieve','Match a paraphrase','The question uses “approved”. The memo says “signed off”. A semantic retriever can bring the two together. A reranker can then compare the strongest candidates.','Top passage / Page 2','Who approved Harbor?<br><br>Mira Sen <mark>signed off</mark> on the Harbor project on 14 May.'],
+['Answer','Show the supporting evidence','The model uses the selected passage to answer. A reviewer can return to page two and verify the decision.','Illustrative answer','Mira Sen approved the Harbor project on 14 May. <mark>[1]</mark><br><br>[1] Approval memo · p. 2']
+];
+let step=0,timer=null;
+function pause(){clearInterval(timer);timer=null;$('play').textContent=step===5?'Replay':'Play sequence'}
+function go(i){
+ step=i;const s=stages[i];
+ $('sample').innerHTML='<div class="sheet"><span class="num">'+s[3]+'</span>'+s[4]+'</div>';
+ $('steptext').innerHTML='<div class="num">Step 0'+(i+1)+' / 06</div><h4>'+s[1]+'</h4><p>'+s[2]+'</p>';
+ $('progress').style.width=i*100/6+'%';
+ document.querySelectorAll('.stage').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('done',j<i)});
+ $('prev').disabled=!i;$('next').disabled=i===5;if(i===5||!timer)pause()
+}
+stages.forEach(([name],i)=>{let b=document.createElement('button');b.className='stage';b.innerHTML='<b>0'+(i+1)+'</b>'+name;b.onclick=()=>{pause();go(i)};$('rail').append(b)});go(0);
+$('prev').onclick=()=>{pause();go(step-1)};$('next').onclick=()=>{pause();go(step+1)};
+$('play').onclick=()=>{if(timer)return pause();if(step===5)go(0);$('play').textContent='Pause';timer=setInterval(()=>go(step+1),3900)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+const groups=['signed approved approval authorised authorized sign approve authorised approver','spending budget cost price funding expenditure amount','delivery shipping shipment','delayed delay late postponed','review meeting check','scheduled planned','installation install installed','site location located where','units stations equipment','memo decision','order purchase','supplier vendor','twelve 12','two 2','part component'];
+const synonyms=new Map();groups.forEach(g=>g.split(' ').forEach(x=>synonyms.set(x,g.split(' ')[0])));
+const stop=new Set('a an the in is are was were what how why who when which did do does can for of and from by at on off be it has had to this about tell me much many harbor project please next my i us you will that'.split(' '));
+function words(s){return [...new Set((s.toLowerCase().replace(/(\d),(?=\d)/g,'$1').match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]).filter(w=>!stop.has(w)).map(w=>$('syn').checked?(synonyms.get(w)||w):w))]}
+let all=false;
+function search(){
+ const q=words($('question').value);
+ const rows=docs.map(([title,page,body],id)=>{let tokens=words(title+' '+body);return{title,page,body,id,score:q.filter(x=>tokens.includes(x)).length}}).sort((a,b)=>b.score-a.score);
+ let top=rows[0],ok=top.score>0&&top.score>=q.length/2;
+ $('answer').innerHTML='<div class="num">Extractive answer</div>'+(ok?'<p>“'+top.body+'”</p><button class="cite">[1] '+top.title+' · '+top.page+'</button>':'<p>There’s too little matching evidence.</p><span class="fine">Try a more specific term or choose a sample question.</span>');
+ if(ok)$('answer').querySelector('button').onclick=()=>$('source'+top.id).focus();
+ $('matches').innerHTML=rows.slice(0,all?6:3).map((r,i)=>'<div class="rank" tabindex="-1" id="source'+r.id+'"><div class="between"><b>['+(i+1)+'] '+r.title+' · '+r.page+'</b><span class="num">'+r.score+' / '+q.length+' terms</span></div><p>'+r.body.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/g,s=>q.includes(words(s)[0])?'<mark>'+s+'</mark>':s)+'</p></div>').join('');
+ $('showall').textContent=all?'Show top three':'View all six passages'
+}
+$('ask').onsubmit=e=>{e.preventDefault();search()};$('syn').onchange=search;
+$('examples').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('question').value=b.textContent;search()});
+$('showall').onclick=e=>{e.preventDefault();all=!all;search()};search();
+function estimate(){
+ const val=k=>Number($(k).value);
+ if(!$('inputs').checkValidity()){$('meter').textContent='Enter valid values in every field to calculate memory.';return}
+ const w=val('params')*1e9*val('bits')/8/2**30,k=2*val('layers')*val('heads')*val('dim')*val('tokens')*val('batch')*val('kv')/8/2**30,x=val('extra'),cap=val('gpu'),total=w+k+x,v=[w,k,x];
+ $('meter').innerHTML='<div class="num">Estimated total</div><div class="big">'+total.toFixed(2)+' GiB</div><div class="bar">'+v.map(z=>'<span style="width:'+100*z/Math.max(cap,total)+'%"></span>').join('')+'</div>'+['Weights','KV cache','Extra memory'].map((l,i)=>'<div class="between"><span><i class="key sw'+(i+1)+'"></i>'+l+'</span><strong>'+v[i].toFixed(2)+' GiB</strong></div>').join('')+'<p class="note" style="color:'+(total>cap?'var(--red)':'#235c52')+'">'+Math.abs(total-cap).toFixed(2)+' GiB '+(total>cap?'over':'remaining within')+' the '+cap+' GiB budget.</p>'
+}
+$('inputs').oninput=estimate;$('inputs').onreset=()=>setTimeout(estimate,0);$('inputs').onsubmit=e=>e.preventDefault();estimate();
+function route(){
+ const id=location.hash.slice(1),selected=views.includes(id)?id:'architecture';
+ if(id && id!=='lab' && !views.includes(id)){pause();if(id.startsWith('note-')&&$(id))$(id).open=true;return}
+ pause();views.forEach((v,i)=>{$(v).hidden=v!==selected;const a=document.querySelectorAll('.modes a')[i];if(v===selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(views.includes(id)||id==='lab')$('lab').scrollIntoView({behavior:'instant'});
+ 
+}
+document.querySelectorAll('.modes a,.story a,.panel .note a:not(#showall)').forEach(a=>a.onclick=e=>{e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);route()});
+window.addEventListener('hashchange',route);route();window.addEventListener('load',()=>{if(views.includes(location.hash.slice(1)))$('lab').scrollIntoView({behavior:'instant'})})
+})();
+</script>
 </html>
+
