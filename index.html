@@ -19,10 +19,26 @@
 <figure><canvas width="1500" height="1180" aria-label="A mathematical landscape drawn with vermilion contour lines"></canvas><figcaption><span>Fig. 01 &nbsp; / &nbsp; Signal landscape</span><span>+ &nbsp; + &nbsp; +</span></figcaption></figure>
 </div>
 <section id="work"><h2>Selected work</h2><div>
-<details open><summary><span class="num">01</span>Local language models</summary><p>How can a team use a language model on a network with no internet access? I run models on local hardware, route requests through a common API and trace responses so the team can compare how different prompts perform.</p><p class="tech">vLLM · LiteLLM · Langfuse</p></details>
-<details><summary><span class="num">02</span>Hybrid document search</summary><p>A reference number needs an exact match. A question about a policy might use entirely different words from the policy itself. I combine keyword and vector search, then rerank the passages before sending them to the language model.</p><p class="tech">OpenSearch · BM25 · Cross-encoders</p></details>
-<details><summary><span class="num">03</span>Multilingual document processing</summary><p>A number in a scanned table means little without its row and column headings. I use optical character recognition and vision models to extract text, tables and layout across languages for downstream search and review.</p><p class="tech">Apache Tika · PaddleOCR · Tesseract</p></details>
-<details><summary><span class="num">04</span>Searchable case files</summary><p>A reference number might appear in a report or in a scanned attachment buried in an email thread. I helped build a system that indexes both and groups search results by case. Reviewers can see the matching text highlighted in context. Each indexed passage retains its position in the original text so reviewers can trace it back to the source.</p><p class="tech">Email processing · OCR · Full-text search</p></details>
+<h3 style="font-size:clamp(32px,3.8vw,52px);line-height:1.08;max-width:24ch">Enterprise AI &amp; Document Intelligence Platform</h3>
+<p style="max-width:62ch;margin:20px 0 8px">I helped build a platform for teams reviewing sensitive case files. Reviewers can look up an exact reference, ask a question in their own words and check the supporting passages without sending documents outside the organisation.</p>
+<details open><summary><span class="num">01</span>Semantic search &amp; retrieval-augmented generation</summary>
+<p>“Who approved the change?” might lead to a passage that says “signed off”. The chat service uses vector search to find passages with similar meaning, optionally reranks them and passes them to a local language model. The answer includes citations so reviewers can check the original wording and ask follow-up questions.</p>
+<p class="tech">OpenSearch · Embeddings · Reranking · RAG</p></details>
+<details><summary><span class="num">02</span>Keyword search across case files</summary>
+<p>When a reviewer already knows a reference number, a separate keyword search looks through documents and email attachments. It groups matches by case and highlights the surrounding text. This search works independently of the language model.</p>
+<p class="tech">OpenSearch · Full-text indexing · Search filters</p></details>
+<details><summary><span class="num">03</span>Multilingual document processing</summary>
+<p>A single PDF can contain digital text, scanned pages and tables. The indexing pipeline keeps readable text and applies optical character recognition where needed. A separate layout parser identifies regions and reading order so it can extract tables and formulas with their page references.</p>
+<p class="tech">Apache Tika · Tesseract · PP-DocLayoutV3 · GLM-OCR</p></details>
+<details><summary><span class="num">04</span>Transcription &amp; translation</summary>
+<p>Two independent tools support review across formats and languages. One turns recorded interviews into transcripts. The other translates batches of documents into English and keeps each translation alongside the original for comparison.</p>
+<p class="tech">Speech recognition · Machine translation</p></details>
+<details><summary><span class="num">05</span>Local inference &amp; offline deployment</summary>
+<p>The platform runs on an internal network. We package model files and container images in advance so the services can start without internet access. Scheduled jobs process new documents and can resume unfinished work without repeating completed steps.</p>
+<p class="tech">vLLM · GPU inference · Containers · Batch automation</p></details>
+<details><summary><span class="num">06</span>Monitoring &amp; tracing</summary>
+<p>When an answer looks wrong, the first question is whether the system found the right passage. Traces help separate retrieval problems from issues with the generated answer. Dashboards track search and transcription service health separately.</p>
+<p class="tech">Phoenix · Grafana · Distributed tracing</p></details>
 </div></section>
 <section id="experience"><h2>Experience</h2><div>
 <article><div><h3>PwC Luxembourg</h3><p>Senior Associate, Data Analytics &amp; AI · Luxembourg</p></div><time>2023 – Present</time></article>
