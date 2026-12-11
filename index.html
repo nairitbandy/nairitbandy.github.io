@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nairit Bandyopadhyay — AI Engineer in Luxembourg</title>
+<meta name="description" content="Nairit Bandyopadhyay builds local AI platforms, document search and multilingual OCR systems in Luxembourg.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f8f6ef;color:#20221f;font:17px/1.55 Arial,sans-serif;--red:#b63419}main,header,footer{width:min(88%,1210px);margin:auto}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--red)}header,footer,nav,.links,figure figcaption{display:flex;align-items:center;justify-content:space-between}header{height:90px;border-bottom:1px solid #c7c6bb}nav,.links{gap:32px;font-size:15px}.logo{font:bold 30px Georgia;letter-spacing:-3px}.logo span,em,.num{color:var(--red)}.hero{position:relative;padding:clamp(84px,9vw,140px) 0;isolation:isolate}.label,.num,time,figcaption{font:12px/1.6 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}.label{display:flex;align-items:center;gap:12px}.label:before{content:'';background:var(--red);width:9px;height:9px;border-radius:50%}h1,h2,h3,summary{font:400 1em/1.03 Georgia,serif;letter-spacing:-.045em;margin:0}h1{font-size:min(7.5vw,103px);margin:26px 0 30px}p{color:#51534c;margin:0}.hero p{max-width:480px;width:47%;font-size:clamp(18px,1.5vw,21px)}.links{justify-content:start;margin-top:35px}.button{background:#242521;color:white;padding:14px 22px;border-radius:30px}.button:hover{background:var(--red);color:white}.external{border-bottom:1px solid;padding:4px 0}figure{position:absolute;right:-3%;width:51%;top:50%;transform:translateY(-50%);margin:0;z-index:-1}canvas{width:100%;display:block}figcaption{margin:0 10%;color:#736e62;font-size:10px}section{border-top:1px solid;padding:42px 0 88px;display:grid;grid-template-columns:31% 1fr}h2{font-size:clamp(32px,3vw,44px)}details,article{border-bottom:1px solid #ccc9bd;padding:26px 0}details:first-child,article:first-child{padding-top:0}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:22px;font-size:clamp(25px,2.4vw,36px)}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;font:24px Arial}details[open] summary:after{content:'−'}details p{margin:18px 5% 0 39px;max-width:620px}.tech{font:13px/1.7 monospace;color:var(--red)}article{display:flex;justify-content:space-between;gap:16px}h3{font-size:27px;margin-bottom:8px}time{white-space:nowrap}footer{border-top:1px solid;padding:42px 0 60px}footer a{font:italic 32px Georgia;color:var(--red)}
+@media(max-width:800px){header{height:72px}nav{gap:16px;font-size:14px}.hero{padding:60px 0 36px}h1{font-size:11.5vw}.hero p{width:100%}figure{position:static;width:100%;max-width:460px;margin:12px auto 0;transform:none}section{display:block;padding:32px 0 58px}h2{margin-bottom:36px}article,footer{display:block}time{display:block;margin-top:10px}footer a{display:block;margin-top:14px;font-size:26px}.links{gap:22px}summary{gap:12px}details p{margin-left:28px}.label{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><a class="logo" href="#" aria-label="Home">NB<span>.</span></a><nav><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(90deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></header>
+<main>
+<div class="hero">
+<div class="label">AI Engineer &nbsp; / &nbsp; Luxembourg</div>
+<h1>Nairit<br><em>Bandyopadhyay</em></h1>
+<p>I build AI systems that help people search and read complex documents while keeping sensitive data inside their organisation.</p>
+<div class="links"><a class="button" href="#work">Explore my work ↓</a><a class="external" href="https://www.linkedin.com/in/nairitbandy/">LinkedIn <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(0deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+<figure><canvas width="1500" height="1180" aria-label="A mathematical landscape drawn with vermilion contour lines"></canvas><figcaption><span>Fig. 01 &nbsp; / &nbsp; Signal landscape</span><span>+ &nbsp; + &nbsp; +</span></figcaption></figure>
+</div>
+<section id="work"><h2>Selected work</h2><div>
+<details open><summary><span class="num">01</span>Local language models</summary><p>How can a team use a language model on a network with no internet access? I run models on local hardware, route requests through a common API and trace responses so the team can compare how different prompts perform.</p><p class="tech">vLLM · LiteLLM · Langfuse</p></details>
+<details><summary><span class="num">02</span>Hybrid document search</summary><p>A reference number needs an exact match. A question about a policy might use entirely different words from the policy itself. I combine keyword and vector search, then rerank the passages before sending them to the language model.</p><p class="tech">OpenSearch · BM25 · Cross-encoders</p></details>
+<details><summary><span class="num">03</span>Multilingual document processing</summary><p>A number in a scanned table means little without its row and column headings. I use optical character recognition and vision models to extract text, tables and layout across languages for downstream search and review.</p><p class="tech">Apache Tika · PaddleOCR · Tesseract</p></details>
+</div></section>
+<section id="experience"><h2>Experience</h2><div>
+<article><div><h3>PwC Luxembourg</h3><p>Senior Associate, Data Analytics &amp; AI · Luxembourg</p></div><time>2023 – Present</time></article>
+<article><div><h3>Tata Consultancy Services</h3><p>Systems Engineer · India</p></div><time>2022 – 2023</time></article>
+<article><div><h3>Huawei</h3><p>Research Associate Intern · France</p></div><time>2022</time></article>
+<article><div><h3>Tata Consultancy Services</h3><p>Assistant Systems Engineer · India</p></div><time>2018 – 2020</time></article>
+</div></section>
+<section><h2>Education</h2><div>
+<article><div><h3>Grenoble INP – Ensimag</h3><p>MSc in Computer Science, Artificial Intelligence · France</p></div><time>2020 – 2022</time></article>
+<article><div><h3>Academy of Technology</h3><p>BTech in Computer Science and Engineering · India</p></div><time>2014 – 2018</time></article>
+</div></section>
+</main>
+<footer id="contact"><span>Nairit Bandyopadhyay</span><a href="https://www.linkedin.com/in/nairitbandy/">Connect on LinkedIn <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(0deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></footer>
+<script>
+const c=document.querySelector('canvas').getContext('2d');
+c.scale(2.5,2.5);c.strokeStyle='#cf4424';c.lineWidth=1.05;
+for(let i=0;i<106;i++){
+ const y=i/105;
+ c.beginPath();
+ for(let j=0;j<=480;j++){
+ const x=j/480, g=(u,v,a,b)=>Math.exp(-(((x-u)/a)**2+((y-v)/b)**2));
+ const z=224*g(.59,.34,.175,.28)+128*g(.79,.62,.16,.22)+94*g(.31,.59,.19,.28)+42*g(.53,.86,.14,.15);
+ c.lineTo(22+x*467+y*85,241+202*y-74*x-z+8*Math.sin(x*11+y*5));
+ }
+ c.fillStyle='#f8f6ef';c.stroke();c.lineTo(489+y*85,465);c.lineTo(22+y*85,465);c.fill();
+}
+</script>
+</html>
