@@ -24,13 +24,25 @@ video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#0b1528;b
 @media(min-width:681px){#vera{max-width:min(100%,max(720px,116vh));margin-inline:auto}#vera .hint{max-width:950px}}
 @media(max-height:700px) and (min-width:681px){#vera{max-width:min(100%,108vh)}}
 #film{scroll-margin:20px}.diagram .axis{letter-spacing:.045em}
+
+.feature{background:#101c32;color:#fff;padding:clamp(54px,6.3vw,98px) 0}
+#vera.showcase{display:grid;grid-template-columns:29% 65%;gap:6%;margin:auto;max-width:1216px;align-items:start;scroll-margin-top:44px}
+.feature .copy{padding-top:32px}.feature .cap{color:#acc2f8}
+.feature h2{font-size:clamp(55px,5.6vw,84px);margin:18px 0 24px}
+.feature p{color:#e1e8f5;font-size:clamp(17px,1.4vw,21px);line-height:1.55}
+.feature .credit{font-size:16px;color:#b8c6df;margin-top:24px;padding-top:22px;border-top:1px solid #495675}
+.feature video{width:100%;margin:0;aspect-ratio:1540/1100;outline:1px solid #43516c;background:#06080b}
+.feature figcaption{color:#afbed8;text-transform:none;font:14px/1.5 Arial;letter-spacing:0;margin-top:12px}
+.feature .transcript{margin-top:0;padding:9px 0}.feature .transcript p{font-size:15px;color:#cdd8ef}.transcript summary:hover{color:white}
+@media(max-width:900px){#vera.showcase{display:block}.feature .copy{padding:0 0 26px}.feature .credit{margin:8px 0 0;padding:0;border:0}.feature h2{margin:10px 0 14px}.feature figcaption{font-size:13px}}
+@media(max-width:600px){.feature video{width:106%;margin-left:-3%}.feature .credit{font-size:15px}.feature{padding-block:40px}}
 </style>
 </head>
 <body id="home">
 <svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 20 20"><path d="M2 10H18M11 3L18 10L11 17" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol></svg>
 <header><div class="wrap row">
 <a href="#home" class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M2 10 18 2 34 10 18 18ZM2 15 18 23 34 15V20L18 28 2 20ZM2 23 18 31 34 23V27L18 35 2 27Z"/></svg>Nairit Bandyopadhyay</a>
-<nav id="menu"><a href="#engineering">Engineering</a><a href="#writing">Research &amp; Writing</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+<nav id="menu"><a href="#engineering">Work</a><a href="#writing">Research &amp; Writing</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
 <a href="https://www.linkedin.com/in/nairitbandy/" class="linkedin">LinkedIn <svg aria-hidden="true" class="arr"><use href="#arrow"/></svg></a>
 <button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
@@ -39,7 +51,7 @@ video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#0b1528;b
 <div><div class="eyebrow"><span></span> AI Engineer &nbsp; / &nbsp; Luxembourg</div>
 <h1>AI systems for<br><em>sensitive data.</em></h1>
 <p>I’m Nairit. I build document search and language model systems that run inside an organisation’s own infrastructure.</p>
-<div class="actions"><a class="primary" href="#vera"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7L1 13Z"/></svg> Watch Vera</a><a class="quiet" href="#engineering">Read the case study</a></div>
+<div class="actions"><a class="primary" href="#vera"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7L1 13Z"/></svg> Watch Vera</a><a class="quiet" href="#experience">Experience</a></div>
 </div>
 <figure><svg class="plate" viewBox="0 0 620 534" role="img" aria-label="Exploded view of a printed document, its extracted passages and a vector index" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -512,65 +524,36 @@ video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#0b1528;b
 <g fill="#244bca"><circle cx="48" cy="177" r="3"/><circle cx="570" cy="174" r="3"/><circle cx="306" cy="312" r="3"/></g></svg>
 <figcaption>Fig. 01 &nbsp; / &nbsp; Document &nbsp; · &nbsp; Passages &nbsp; · &nbsp; Index</figcaption></figure>
 </div>
-<article id="engineering">
-<div class="dark"><div class="wrap">
-<div class="row cap"><span>Selected engineering</span><span>Case study &nbsp; / &nbsp; 01</span></div>
-<h2>Building a sovereign AI platform<br class="wide"> for regulated environments</h2>
-<p class="intro">I helped build Vera so reviewers could search multilingual case files and check AI-generated answers against original documents, all within an internal network.</p>
-<div class="scope"><div><b>My contribution</b>Document processing, retrieval and local inference</div><div><b>Operating constraint</b>Offline deployment</div><div><b>Disclosure</b>Generalised design · Fictional records</div></div>
-<div id="vera">
-<div class="row demotop"><h3>Vera <i>/</i> Product walkthrough</h3><span class="cap">00:39 &nbsp; · &nbsp; Captioned</span></div>
-<p class="hint">A reviewer finds two delivery deadlines in one case file. Watch how they check which one applies. This silent reconstruction uses fictional records and a scripted answer.</p>
-<video id="film" controls playsinline preload="metadata" poster="vera-preview.png" width="1440" height="900" aria-label="Vera document review demonstration with on-screen captions" src="vera-demo.mp4"><a href="vera-demo.mp4">View the demonstration</a></video>
-<details class="transcript"><summary>Read the video transcript</summary>
-<p><b>00:00</b> The reviewer opens the Harbor library case in Vera’s analytics dashboard and searches its ten documents for “calendar days”.</p>
-<p><b>00:10</b> Two results appear. The original agreement specifies 30 calendar days. An amendment specifies 45. The reviewer opens the amendment and checks when the change takes effect.</p>
-<p><b>00:20</b> The reviewer asks “What changed in the delivery terms?” Vera answers that orders placed from 1 April have a 45-day delivery window, up from 30 days. Both periods start at order confirmation.</p>
-<p><b>00:33</b> The reviewer follows the first citation to page three of the amendment. The highlighted clause confirms both the effective date and the new deadline.</p></details></div><div class="diagram" id="pipeline"><h3>How the evidence travels</h3>
-<p class="hint">The two search paths share a source record. Only the question-answering path calls the language model.</p>
-<figure id="schematic"><div class="lane"><div class="axis">Indexing</div><span class="station">Case files</span><span class="station">Text or OCR</span><span class="station">Source passages</span><span class="station">Search indexes</span></div><div class="lane"><div class="axis">Keyword lookup</div><span class="station">Exact terms</span><span class="station">Text index</span><span class="station">Matched excerpts</span><span class="station">Source page</span></div><div class="lane"><div class="axis">Question answering</div><span class="station">Question vector</span><span class="station">Vector index</span><span class="station">Reranked passages¹</span><span class="station">Cited answer</span></div></figure><div class="bottom">¹ Reranking is optional. Every retrieved passage retains a reference to its source.</div></div></div></div>
-<div class="wrap reading">
-<aside><div class="cap">Case study</div><a href="#capture">01 &nbsp; Document capture</a><a href="#search">02 &nbsp; Search and evidence</a><a href="#capacity">03 &nbsp; Inference capacity</a><a href="#operations">04 &nbsp; Deployment</a></aside>
-<div class="prose">
-<section id="capture"><div class="cap">01 &nbsp; / &nbsp; Document capture</div>
-<h3>Keep the meaning of a page intact</h3>
-<p>A contract can start as a digital PDF and end with a scanned amendment. Extracting only the embedded text loses the amendment. Running optical character recognition on every page can duplicate a paragraph that already has a text layer.</p>
-<p>I worked on a pipeline that makes that choice page by page. It keeps readable text, uses OCR where needed and carries the source reference into each passage. A separate layout parser handles tables, formulas and reading order.</p>
-<figure class="evidence"><figcaption class="row"><span>Supply agreement &nbsp; / &nbsp; Amendment 02</span><span>Page 03</span></figcaption><div class="paper"><div class="seal">§ 4.2</div><div><strong>Delivery terms</strong><p>For orders placed from 1 April, the supplier shall deliver within <mark>45 calendar days</mark> of confirmation. All other terms remain unchanged.</p></div></div><figcaption>Illustrative source excerpt &nbsp; · &nbsp; Record VA-204</figcaption></figure>
-<p>Here, a chunk containing only “45 calendar days” would be dangerously incomplete. The date and the event that starts the clock belong in the same passage. That boundary matters more than hitting a precise token count.</p>
-</section>
-<section id="search"><div class="cap">02 &nbsp; / &nbsp; Search and evidence</div><h3>Two ways into the same record</h3>
-<p>Someone who knows the clause number can go straight to it with keyword search. Someone asking “How long do we have to ship?” needs a path from everyday language to contractual wording. The platform handles these requests separately.</p>
-<p>In the question-answering path, vector retrieval finds candidate passages. An optional reranker compares each passage with the question before a local model drafts an answer with citations.</p>
-<div class="comparison"><div class="cap">Evidence &nbsp; / &nbsp; VA-204</div><div><b>30 days</b><span>Original agreement · p. 8<br>From order confirmation</span></div><div><b>45 days</b><span>Amendment 02 · p. 3<br>Orders placed from 1 April</span></div></div>
-<p>Both passages contain the right words. Only one includes the date that changes the answer. Showing both citations gives reviewers a way to resolve the conflict without taking the summary on trust.</p></section>
-<section id="capacity"><div class="cap">03 &nbsp; / &nbsp; Inference capacity</div><h3>Size the system for concurrent reviews</h3>
-<p>Once a model runs locally, the next question is how much evidence several reviewers can read at once. They share the model weights, but each active conversation needs memory for its own context.</p>
-<figure class="exhibit" id="sizing"><figcaption>Inference memory &nbsp; / &nbsp; Worked example</figcaption><h4>What changes when more people ask questions?</h4>
-<div class="keys"><span><i class="square k0"></i>Weights</span><span><i class="square k1"></i>KV cache</span><span><i class="square k2"></i>Overhead</span></div><div class="row"><span>1 active sequence</span><b>6.73 GiB</b></div><div class="meter" aria-hidden="true"><div class="k0" style="width:23.31%"></div><div class="k1" style="width:6.25%"></div><div class="k2" style="width:12.5%"></div></div><div class="row"><span>4 active sequences</span><b>9.73 GiB</b></div><div class="meter" aria-hidden="true"><div class="k0" style="width:23.31%"></div><div class="k1" style="width:25.0%"></div><div class="k2" style="width:12.5%"></div></div><div class="row"><span>8 active sequences</span><b>13.73 GiB</b></div><div class="meter" aria-hidden="true"><div class="k0" style="width:23.31%"></div><div class="k1" style="width:50.0%"></div><div class="k2" style="width:12.5%"></div></div><small>Illustrative 8B model · 4-bit weights · 8,192 tokens per sequence · 16-bit KV cache · 2 GiB assumed overhead. The bars share a 16 GiB scale. These are estimates, not measured production results.</small></figure><p>In this example, moving from four to eight conversations adds 4 GiB of cache. Cutting the weight precision does nothing to shrink that cache. I’d test long prompts under load before committing to a concurrency limit.</p></section>
-<section id="operations"><div class="cap">04 &nbsp; / &nbsp; Deployment</div><h3>Make the offline release repeatable</h3>
-<p>An offline deployment starts on a connected build machine. We prepare model files, pinned dependencies and container images ahead of time. The useful acceptance test is a cold start with no external network and no previously cached model files.</p>
-<p>I also want to know where a bad answer first went wrong. A trace can show whether the correct page reached the model. If the page was missing, I work backwards through ranking, extraction and ingestion. If it was present, I examine the prompt and the answer against the cited text.</p>
-<p>Scheduled jobs can resume interrupted work. Batch translation and interview transcription run independently, so a reviewer can still search existing records while those jobs are processing.</p>
-<dl><dt>Extraction</dt><dd>Apache Tika, Tesseract, PP-DocLayoutV3, GLM-OCR</dd><dt>Retrieval &amp; serving</dt><dd>OpenSearch, vector embeddings, reranking, vLLM</dd><dt>Observability</dt><dd>Phoenix, Grafana</dd></dl></section>
-</div></div></article>
+<section id="engineering" class="feature"><div class="wrap showcase" id="vera">
+<div class="copy"><div class="cap">Selected work &nbsp; / &nbsp; 00:38</div><h2>Vera</h2>
+<p>I helped build Vera for teams reviewing sensitive case files. They can search documents, transcribe interviews and check a chat answer against the exact page it cites.</p>
+<p class="credit">My work spans document processing, search and local AI inference.</p>
+</div>
+<figure><video id="film" controls playsinline preload="metadata" width="1540" height="1100" poster="vera-preview.png?v=2" src="vera-demo.mp4?v=2" aria-label="Vera walkthrough showing case analytics, transcription, search and chat with on-screen captions"><a href="vera-demo.mp4">View Vera video</a></video>
+<figcaption>Vera interface · Fictional records and simulated responses</figcaption>
+<details class="transcript"><summary>Video transcript</summary>
+<p><b>00:00</b> Case analytics shows six cases and 247 documents, with charts for status and case type.</p>
+<p><b>00:06</b> In Transcription, the reviewer selects two interview recordings in order and combines them. The finished transcript includes downloads for the text, lines by speaker and speaker turns.</p>
+<p><b>00:17</b> A search for “calendar days” highlights the phrase in three documents in the Harbor Library case.</p>
+<p><b>00:24</b> The reviewer asks what changed in the delivery terms. Vera compares the original 30-day window with the amended 45-day window and cites both files.</p>
+<p><b>00:34</b> The reviewer opens the first citation and checks the passage on page three. The new deadline applies to orders placed from 1 April.</p></details></figure></div></section>
 <section id="writing"><div class="wrap"><div class="cap">Research &amp; Writing</div><h2>Engineering notes</h2>
 <div class="notes">
 <details class="story" id="note-search"><summary><span><span class="num">01 / Retrieval</span>When an exact match beats a clever one</span></summary>
 <p>Imagine looking for two invoices, HB-107 and HB-170. They name the same supplier and describe the same work. A vector search can put both near the top because their meanings are almost identical. For the person checking a payment, those two digits make all the difference.</p>
 <p>I start by asking what the reviewer already knows. For a known identifier I keep the original string and offer an exact field lookup. For a question like “What held up the shipment?” I want passages that mention a delayed delivery even if they never use the word “shipment”.</p>
 <p>I test these paths separately. For the invoice, the first result must contain the right identifier. For the delay, I check whether the passage explaining the cause appears in the first few results. A single average score can hide a failure in either task.</p>
-<p><a href="#search">See the two retrieval paths</a></p></details>
+</details>
 <details class="story" id="note-citations"><summary><span><span class="num">02 / Document AI</span>A citation is only as good as the page behind it</span></summary>
 <p>A table cell says “45”. The heading says “days”, and the row says “payment terms”. Split those three pieces apart and a model can quote the right number while answering the wrong question.</p>
 <p>For tables, I prefer a searchable representation that repeats column headings alongside each row. I keep an untouched copy of the extraction with the document version, page and region. That gives search enough context and lets the reader inspect the original.</p>
 <p>My simplest acceptance test starts at the other end. Open a citation, hide the generated answer and ask a colleague to reconstruct it using only the highlighted evidence. If they need to hunt for a heading on another page, the passage needs more context.</p>
-<p><a href="#pipeline">Follow a source reference through the pipeline</a></p></details>
+</details>
 <details class="story" id="note-memory"><summary><span><span class="num">03 / Local inference</span>The model fits. Then a second user arrives.</span></summary>
 <p>Loading the weights is only the first memory test. While a language model generates text, it stores keys and values from earlier tokens so it can reuse them. With full attention, this cache grows with the number of active tokens.</p>
-<p>Take the case study’s example. At 32 layers, eight key/value heads, 128 values per head and 16-bit cache precision, each token needs 128 KiB. One 8,192-token conversation needs 1 GiB of cache. Four independent conversations need 4 GiB, even though they share the model weights.</p>
+<p>For example, with 32 layers, eight key/value heads, 128 values per head and 16-bit cache precision, each token needs 128 KiB. One 8,192-token conversation needs 1 GiB of cache. Four independent conversations need 4 GiB, even though they share the model weights.</p>
 <p>Before choosing a context limit I test a long prompt with several users active, then measure peak memory and time to first token. I leave room for runtime buffers and repeat the test after changing the inference engine.</p>
-<p><a href="#sizing">Compare memory estimates</a></p></details>
+</details>
 </div></div></section>
 <div class="wrap">
 <section id="experience" class="cv"><div><div class="cap">Experience</div><h2>Career</h2></div><div>
@@ -591,18 +574,13 @@ toggle.onclick=()=>openNav(!menu.classList.contains('visible'));
 menu.onclick=()=>openNav(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
 const film=document.querySelector('video');
-document.querySelector('.hero .primary').addEventListener('click',()=>{if(film.ended)film.currentTime=0;film.play().catch(()=>{});if(film.offsetHeight+175>innerHeight)setTimeout(()=>film.scrollIntoView({block:'center'}),60)});
-const mapped={lab:'vera',architecture:'pipeline',retrieval:'search',memory:'sizing',journal:'writing',work:'engineering'};
+document.querySelector('.hero .primary').addEventListener('click',()=>{if(film.ended)film.currentTime=0;film.play().catch(()=>{});if(innerWidth<900||film.offsetHeight+80>innerHeight)setTimeout(()=>film.scrollIntoView({block:'center'}),60)});
+const mapped={lab:'vera',architecture:'vera',pipeline:'vera',capture:'vera',retrieval:'vera',search:'vera',capacity:'note-memory',operations:'vera',memory:'note-memory',sizing:'note-memory',journal:'writing',work:'engineering'};
 function route(){
  const id=location.hash.slice(1);
- if(Object.hasOwn(mapped,id))document.getElementById(mapped[id]).scrollIntoView();
- const note=document.getElementById(id);if(note?.classList.contains('story'))note.open=true;
+ const el=document.getElementById(Object.hasOwn(mapped,id)?mapped[id]:id);
+ if(el?.classList.contains('story'))el.open=true;
+ if(Object.hasOwn(mapped,id))el.scrollIntoView()
 }
 window.addEventListener('hashchange',route);route();
-const anchors=[...document.querySelectorAll('aside a')];
-function highlight(){
- const active=anchors.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop()||anchors[0];
- anchors.forEach(a=>a.classList.toggle('active',a===active))
-}
-addEventListener('scroll',highlight,{passive:true});highlight()
 </script></body></html>
