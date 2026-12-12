@@ -757,7 +757,7 @@ function paint(){
  if(!reduce.matches)copy.animate?.([{opacity:.32,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'});
  buttons.forEach((btn,i)=>{btn.classList.toggle('passed',i<=index);if(i===index)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current')});
  prev.disabled=!index;next.setAttribute('aria-label',index===lastChapter?'Continue to experience':'Next chapter');next.textContent=index===lastChapter?'↓':'→';
- find('.jhint').textContent=index===lastChapter?'Tap for experience ↓':'Tap or scroll ↓'
+ find('.jhint').textContent=index===lastChapter?'':'Tap or scroll ↓'
  }
  rail.style.setProperty('--travel',p/lastChapter);
  const target=scrolling?p:index;
