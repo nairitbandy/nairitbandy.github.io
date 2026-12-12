@@ -635,6 +635,37 @@ show();window.addEventListener('hashchange',show);
  const section=document.getElementById('contact'),form=section.querySelector('form');
  const status=form.querySelector('.response'),button=form.querySelector('button'),label=button.querySelector('span');
  const ready=label.textContent;
+ const slot=form.querySelector('.captcha-slot');
+ let widget=null,started=false,failed=false;
+ function explain(message){
+  status.dataset.ok='false';status.textContent=message
+ }
+ function unavailable(){failed=true;explain(slot.dataset.unavailable)}
+ function loadCheck(){
+  if(started)return;
+  started=true;
+  const script=document.createElement('script');
+  window.portfolioCaptchaReady=()=>{
+   try{
+    widget=window.hcaptcha.render('human-check',{
+     sitekey:'50b2fe65-b00b-4b9e-ad62-3ba471098be2',
+     theme:'dark',size:slot.clientWidth<310?'compact':'normal',
+     callback:()=>{failed=false;status.textContent=''},
+     'expired-callback':()=>explain(slot.dataset.check),
+     'error-callback':unavailable
+    })
+   }catch{unavailable()}
+  };
+  script.src='https://js.hcaptcha.com/1/api.js?onload=portfolioCaptchaReady&render=explicit&recaptchacompat=off&hl='+document.documentElement.lang;
+  script.async=true;script.onerror=unavailable;document.head.append(script)
+ }
+ form.addEventListener('focusin',loadCheck,{once:true});
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();loadCheck()}
+  },{rootMargin:'320px'});
+  observer.observe(form)
+ }else loadCheck();
  const valid=()=>[form.elements.namedItem('name'),form.elements.namedItem('message')];
  for(const input of valid())input.addEventListener('input',()=>input.setCustomValidity(''));
  form.addEventListener('input',()=>{status.textContent='';section.classList.remove('sent')});
@@ -646,9 +677,16 @@ show();window.addEventListener('hashchange',show);
   }
   const data=new FormData(form);
   if(data.get('botcheck'))return;
+  loadCheck();
+  const proof=widget===null?'':window.hcaptcha.getResponse(widget);
+  if(!proof){
+   explain(failed?slot.dataset.unavailable:slot.dataset.check);
+   slot.focus();return
+  }
+  data.set('h-captcha-response',proof);
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
   button.disabled=true;label.textContent=form.dataset.wait;status.textContent='';
-  const fields=[...form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea')];
+  const fields=[...form.querySelectorAll('label input,label textarea')];
   fields.forEach(el=>el.readOnly=true);
   try{
    const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'origin',signal:controller.signal});
@@ -657,7 +695,7 @@ show();window.addEventListener('hashchange',show);
   }catch{
    status.dataset.ok='false';status.textContent=form.dataset.error
   }finally{
-   clearTimeout(timeout);fields.forEach(el=>el.readOnly=false);button.disabled=false;label.textContent=ready
+   clearTimeout(timeout);fields.forEach(el=>el.readOnly=false);button.disabled=false;label.textContent=ready;window.hcaptcha.reset(widget)
   }
  })
 })();

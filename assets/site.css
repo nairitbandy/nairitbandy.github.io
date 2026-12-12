@@ -341,3 +341,9 @@ footer .disclaimer{flex:0 0 100%;min-width:0;margin:0;font:400 14px/1.55 Inter,"
 @media(max-width:1050px){nav{gap:26px}#contact{grid-template-columns:40% 1fr;gap:5%}}
 @media(max-width:800px){#contact{grid-template-columns:1fr;gap:26px}#contact .invitation{max-width:58ch}#contact .intro-mail{position:relative}#contact .mailart{position:absolute;right:5px;bottom:0;width:67px}#contact h2{margin:12px 0}}
 @media(max-width:520px){#contact form{grid-template-columns:1fr;gap:16px}#contact .sendline{align-items:flex-start;flex-direction:column;gap:8px}#contact .primary{justify-content:center;width:100%}}
+
+#contact .captcha-slot{min-height:84px;min-width:0;outline-offset:4px}
+#contact .captcha-slot:focus-visible{outline:2px solid var(--orange)}
+#human-check iframe{max-width:100%;border:0}
+#contact #human-check textarea{display:none}
+@media(max-width:355px){#contact .captcha-slot{min-height:145px}}
