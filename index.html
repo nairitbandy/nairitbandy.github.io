@@ -50,9 +50,15 @@ dt{margin-bottom:5px}
 h2{font-size:clamp(42px,5.5vw,72px);margin-top:14px}
 .overview p{font-size:clamp(18px,1.65vw,21px);line-height:1.62}
 video{display:block;width:100%;height:auto;max-height:calc(100svh - 120px);object-fit:contain;background:#06080b;border:1px solid #37332f;border-radius:16px}
-figcaption,#about{display:grid;grid-template-columns:1fr 1fr;gap:6%}
-figcaption{margin-top:28px}
-figcaption p,summary{border-block:1px solid var(--line);padding:16px 0;font:14px/1.6 var(--mono)}
+#about{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+figcaption{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:24px;margin-top:24px}
+figcaption>p{grid-column:1/-1;color:#e3dfdb;font-size:clamp(16px,1.5vw,18px);line-height:1.6;text-wrap:pretty;padding-bottom:20px;border-bottom:1px solid var(--line)}
+figcaption>small{margin:0;padding:16px 0}
+summary{gap:16px;padding:16px 0}
+details[open]{grid-column:1/-1}
+details[open] summary{border-block:1px solid var(--line)}
+details[open] p{display:grid;grid-template-columns:auto 1fr;gap:8px}
+@media(max-width:820px){figcaption{display:block}summary{border-top:1px solid var(--line)}}
 small,time,.where,article p,#about p{color:var(--muted)}
 small{display:block;margin-top:16px}
 summary{display:flex;justify-content:space-between;align-items:center;text-transform:uppercase;font-size:13px;letter-spacing:.08em}
@@ -116,7 +122,7 @@ dt{margin-bottom:3px}
 .overview{margin-bottom:22px}
 .overview h2{margin:8px 0 16px}
 video{border-radius:8px}
-figcaption{margin-top:16px}details{margin-top:16px}
+figcaption{margin-top:16px}figcaption>p{padding-bottom:16px}
 article{grid-template-columns:48px 1fr;gap:9px 14px;padding:24px 0;align-items:start}
 .where{grid-column:2;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{width:48px;height:48px}.logo img{width:36px;height:35px}
@@ -166,9 +172,9 @@ footer.row{align-items:flex-start;gap:20px;flex-wrap:wrap}footer .brand{font-siz
 <section id="engineering"><div class="wrap" id="vera">
 <div class="overview"><div><div class="cap">Selected work / Vera</div><h2>Vera</h2></div>
 <p>Vera helps teams search case files, transcribe interviews and check an answer against the exact page it cites.</p></div>
-<figure><video id="film" controls playsinline preload="metadata" width="1540" height="1100" poster="vera-preview.png?v=3" src="vera-demo.mp4?v=3" aria-label="Vera walkthrough showing case analytics, transcription, search and chat with on-screen captions"><a href="vera-demo.mp4">View Vera video</a></video><figcaption><div>
+<figure><video id="film" controls playsinline preload="metadata" width="1540" height="1100" poster="vera-preview.png?v=3" src="vera-demo.mp4?v=3" aria-label="Vera walkthrough showing case analytics, transcription, search and chat with on-screen captions"><a href="vera-demo.mp4">View Vera video</a></video><figcaption>
 <p>I worked on Vera’s document search and interview transcription features. Reviewers can see who said what in an interview and check those statements against the case files. In the walkthrough, a reviewer compares a contract with its amendment and opens the cited pages to confirm that the delivery window changed from 30 to 45 days.</p>
-<small>Vera interface · Sample data and simulated responses</small></div><details class="transcript"><summary>View walkthrough transcript</summary>
+<small>Vera interface · Sample data and simulated responses</small><details class="transcript"><summary>View walkthrough transcript</summary>
 <p><b>00:00</b> Case analytics shows six cases and 247 documents, with charts for status and case type.</p>
 <p><b>00:06</b> In Transcription, the reviewer selects two interview recordings in order and combines them. The finished transcript includes downloads for the text, lines by speaker and speaker turns.</p>
 <p><b>00:17</b> A search for “calendar days” highlights the phrase in three documents in the Harbor Library case.</p>
