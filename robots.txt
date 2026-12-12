@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nairitbandy.github.io/sitemap.xml
