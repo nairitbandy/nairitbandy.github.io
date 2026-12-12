@@ -6,7 +6,7 @@ const tr=key=>words.get(key)?.[languages.indexOf(language)]??key;
 picker.value=language;
 picker.addEventListener('change',()=>{
  const path=picker.value==='en'?'/':'/'+picker.value+'/';
- const section=['usage','education','experience','about','engineering'].map(id=>document.getElementById(id)).find(el=>!el.hidden&&el.getBoundingClientRect().top<=innerHeight*.35);
+ const section=['usage','contact','education','experience','about','engineering'].map(id=>document.getElementById(id)).find(el=>!el.hidden&&el.getBoundingClientRect().top<=innerHeight*.35);
  const hash=section?'#'+section.id:'';
  if(section){
   const pos=section.getBoundingClientRect();
@@ -520,7 +520,7 @@ size();new ResizeObserver(size).observe(canvas);
 window.addEventListener('resize',size);window.addEventListener('scroll',()=>{scrolling=true;clearTimeout(settle);settle=setTimeout(()=>{scrolling=false;queue()},120);queue()},{passive:true});
 reduce.addEventListener('change',()=>{wall=0;last=-1;queue()});
 document.addEventListener('visibilitychange',()=>{wall=0;queue()});
-if(['#education','#experience','#about'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView();
+if(['#education','#experience','#about','#contact'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView();
 })();
 document.querySelector('.hero .primary').addEventListener('click',()=>{if(film.ended)film.currentTime=0;film.play().catch(()=>{});setTimeout(()=>film.scrollIntoView({block:'center'}),60)});
 const mapped={journey:'about',lab:'vera',architecture:'vera',pipeline:'vera',capture:'vera',retrieval:'vera',search:'vera',operations:'vera',work:'engineering'};

@@ -309,3 +309,20 @@ html:not([lang=en]) #experience h2{overflow-wrap:anywhere;hyphens:auto}
 
 footer.row{flex-wrap:wrap;row-gap:14px}
 footer .disclaimer{flex:0 0 100%;min-width:0;margin:0;font:400 14px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--muted);text-wrap:pretty}
+
+#contact{display:grid;grid-template-columns:42% 1fr;gap:8%;border-top:1px solid var(--line);align-items:start}
+#contact h2{margin:18px 0 20px;font-size:clamp(44px,5.25vw,70px);overflow-wrap:anywhere;hyphens:auto}
+#contact .invitation{max-width:38ch;line-height:1.6;font-size:clamp(17px,1.55vw,20px)}
+#contact .linkedin{width:max-content;margin-top:18px;min-height:44px}
+#contact .mailart{display:block;color:var(--orange);width:98px;margin-top:28px;overflow:visible}
+#contact .mailart text{font:bold 10px var(--mono);white-space:pre}
+@media(prefers-reduced-motion:no-preference){
+ #contact .mailart{transition:transform .35s ease}
+ #contact .note{transition:transform .4s ease}
+ #contact:focus-within .note,#contact:hover .note{transform:translateY(-9px)}
+ #contact:focus-within .mailart,#contact:hover .mailart{transform:rotate(-5deg)}
+}
+#contact{align-items:center}
+#contact .mailart{width:clamp(120px,18vw,200px);justify-self:center;margin:0}
+@media(max-width:1050px){nav{gap:26px}#contact{grid-template-columns:58% 1fr;gap:4%}}
+@media(max-width:680px){#contact{display:block;position:relative}#contact .mailart{position:absolute;right:4px;bottom:44px;width:62px}#contact .linkedin{max-width:calc(100% - 78px)}#contact h2{margin:12px 0}}
