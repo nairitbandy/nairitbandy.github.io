@@ -630,3 +630,34 @@ function show(){panel.hidden=!snapshot&&location.hash!=='#usage';if(location.has
 show();window.addEventListener('hashchange',show);
 })();
 
+
+;(()=>{
+ const section=document.getElementById('contact'),form=section.querySelector('form');
+ const status=form.querySelector('.response'),button=form.querySelector('button'),label=button.querySelector('span');
+ const ready=label.textContent;
+ const valid=()=>[form.elements.namedItem('name'),form.elements.namedItem('message')];
+ for(const input of valid())input.addEventListener('input',()=>input.setCustomValidity(''));
+ form.addEventListener('input',()=>{status.textContent='';section.classList.remove('sent')});
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(button.disabled)return;
+  for(const field of valid()){
+   if(!field.value.trim()){field.setCustomValidity(form.dataset.blank);field.reportValidity();return}
+  }
+  const data=new FormData(form);
+  if(data.get('botcheck'))return;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+  button.disabled=true;label.textContent=form.dataset.wait;status.textContent='';
+  const fields=[...form.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea')];
+  fields.forEach(el=>el.readOnly=true);
+  try{
+   const response=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},credentials:'omit',referrerPolicy:'origin',signal:controller.signal});
+   if(!response.ok||(await response.json()).success!==true)throw Error('Submission not confirmed');
+   form.reset();section.classList.add('sent');status.dataset.ok='true';status.textContent=form.dataset.success
+  }catch{
+   status.dataset.ok='false';status.textContent=form.dataset.error
+  }finally{
+   clearTimeout(timeout);fields.forEach(el=>el.readOnly=false);button.disabled=false;label.textContent=ready
+  }
+ })
+})();
