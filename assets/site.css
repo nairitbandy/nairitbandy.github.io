@@ -265,3 +265,15 @@ html:not([lang=en]) #experience h2{overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:680px){html:not([lang=en]) .lead h1{font-size:clamp(33px,10.6vw,61px)}html:not([lang=en]) #experience h2{font-size:clamp(26px,7.7vw,43px)}}
 @media(max-width:410px){#language{padding-left:24px;padding-right:15px;font-size:14px}header .linkedin{margin-right:15px}html:not([lang=en]) .actions{gap:15px}html:not([lang=en]) .primary{padding:13px 12px}}
 @media(max-height:560px){html:not([lang=en]) #about .jcopy h2{font-size:clamp(20px,3.8vw,33px)}}
+
+.focus-work{max-width:65ch;line-height:1.55;font-size:16px}
+.footlinks{flex-wrap:wrap;row-gap:0}
+#privacy{padding:10px 0}
+#consent{position:fixed;z-index:10;bottom:max(14px,env(safe-area-inset-bottom));right:14px;width:min(410px,100% - 28px);max-height:70vh;overflow:auto;padding:18px;border:1px solid #49433f;border-radius:16px;color:#f7f5f2;background:#141312;box-shadow:0 12px 50px #0009;font-size:14px}
+#consent strong{padding-right:25px;font-size:16px}
+#consent p{color:#ccc8c2;margin:8px 0 15px}
+#consent a{text-decoration:underline}
+#dismiss{position:absolute;right:4px;top:3px;font-size:24px;width:44px;height:44px}
+#consent div{display:flex;gap:12px}
+#consent div button{flex:1;border:1px solid #76695f;border-radius:8px;min-height:44px}
+#consent div button:hover{border-color:var(--orange)}
