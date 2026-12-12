@@ -1,118 +1,566 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nairit Bandyopadhyay — AI Engineer in Luxembourg</title>
-<meta name="description" content="Nairit Bandyopadhyay builds local AI platforms, document search and multilingual OCR systems in Luxembourg.">
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#f8f6ef;color:#20221f;font:17px/1.55 Arial,sans-serif;--red:#b63419}main,header,footer{width:min(88%,1210px);margin:auto}a{color:inherit;text-decoration:none}a:hover,summary:hover{color:var(--red)}header,footer,nav,.links,figure figcaption{display:flex;align-items:center;justify-content:space-between}header{height:90px;border-bottom:1px solid #c7c6bb}nav,.links{gap:32px;font-size:15px}.logo{font:bold 30px Georgia;letter-spacing:-3px}.logo span,em,.num{color:var(--red)}.hero{position:relative;padding:clamp(84px,9vw,140px) 0;isolation:isolate}.label,.num,time,figcaption{font:12px/1.6 'Courier New',monospace;text-transform:uppercase;letter-spacing:1px}.label{display:flex;align-items:center;gap:12px}.label:before{content:'';background:var(--red);width:9px;height:9px;border-radius:50%}h1,h2,h3,summary{font:400 1em/1.03 Georgia,serif;letter-spacing:-.045em;margin:0}h1{font-size:min(7.5vw,103px);margin:26px 0 30px}p{color:#51534c;margin:0}.hero p{max-width:480px;width:47%;font-size:clamp(18px,1.5vw,21px)}.links{justify-content:start;margin-top:35px}.button{background:#242521;color:white;padding:14px 22px;border-radius:30px}.button:hover{background:var(--red);color:white}.external{border-bottom:1px solid;padding:4px 0}figure{position:absolute;right:-3%;width:51%;top:50%;transform:translateY(-50%);margin:0;z-index:-1}canvas{width:100%;display:block}figcaption{margin:0 10%;color:#736e62;font-size:10px}section{border-top:1px solid;padding:42px 0 88px;display:grid;grid-template-columns:31% 1fr}h2{font-size:clamp(32px,3vw,44px)}details,article{border-bottom:1px solid #ccc9bd;padding:26px 0}details:first-child,article:first-child{padding-top:0}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:22px;font-size:clamp(25px,2.4vw,36px)}summary::-webkit-details-marker{display:none}summary:after{content:'+';margin-left:auto;font:24px Arial}details[open] summary:after{content:'−'}details p{margin:18px 5% 0 39px;max-width:620px}.tech{font:13px/1.7 monospace;color:var(--red)}article{display:flex;justify-content:space-between;gap:16px}h3{font-size:27px;margin-bottom:8px}time{white-space:nowrap}footer{border-top:1px solid;padding:42px 0 60px}footer a{font:italic 32px Georgia;color:var(--red)}
-@media(max-width:800px){header{height:72px}nav{gap:16px;font-size:14px}.hero{padding:60px 0 36px}h1{font-size:11.5vw}.hero p{width:100%}figure{position:static;width:100%;max-width:460px;margin:12px auto 0;transform:none}section{display:block;padding:32px 0 58px}h2{margin-bottom:36px}article,footer{display:block}time{display:block;margin-top:10px}footer a{display:block;margin-top:14px;font-size:26px}.links{gap:22px}summary{gap:12px}details p{margin-left:28px}.label{font-size:11px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-:root{--rule:#cecbbf;--wash:#efede4;--ink:#22251f}button,input,select{font:inherit;color:inherit}button{background:none;border:none;cursor:pointer;padding:0}button:hover{color:var(--red)}:focus-visible{outline:2px solid #14655d;outline-offset:4px}button:disabled{opacity:.42;cursor:default}
-.hero{padding:clamp(75px,7vw,107px) 0}.hero .label{letter-spacing:.06em}.hero p{max-width:540px}
-#lab{display:block}.labhead,.between,.actions,.modes,.examples{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.labhead,.between{justify-content:space-between}.labhead{margin-bottom:26px}.modes{gap:7px}.modes a,.chip{font-size:14px;padding:9px 16px;border:1px solid var(--rule);border-radius:24px}.modes a:hover,.chip:hover{border-color:var(--red)}.modes a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
-.panel{border:1px solid var(--rule);padding:clamp(20px,3vw,44px);background:#fcfbf6}.panel[hidden]{display:none}.panel h3{font-size:clamp(30px,3.2vw,48px);margin:8px 0 15px}.panel h4{font:normal clamp(23px,2.1vw,30px)/1.13 Georgia;letter-spacing:-.03em;margin:12px 0}.panel p{font-size:16px;max-width:67ch}.panel .fine,.fine{font:14px/1.5 Arial;color:#57584f}.split{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,3vw,54px);align-items:center;margin-top:28px}.gridpaper{background-color:#f5f2e9;background-image:radial-gradient(#d7d2c4 .8px,transparent 1px);background-size:13px 13px;border:1px solid #dedacc}.nodes{position:relative;display:grid;grid-template-columns:repeat(3,28%);justify-content:space-between;grid-template-rows:repeat(3,1fr);align-items:center;min-height:290px;padding:0 3%}.wires{position:absolute;inset:0 3%;width:94%;height:100%;pointer-events:none}.node{position:relative;z-index:1;min-height:64px;background:#fcfbf6;border:1px solid #8a897d;border-radius:4px;font-size:15px;line-height:1.15;padding:6px;overflow-wrap:anywhere}.node small{font:11px monospace;display:block;margin-bottom:5px;color:var(--red)}.node[aria-pressed=true],.stage[aria-pressed=true] b{color:white;background:var(--red);border-color:var(--red)}.node[aria-pressed=true] small{color:white}.node:hover{border-color:var(--red)}.note{border-top:1px solid var(--rule);margin-top:20px;padding-top:16px}.note a,.story a,.cite{color:var(--red);text-decoration:underline;text-underline-offset:3px}.panel .num{color:var(--red)}
-.rail{display:flex;position:relative;justify-content:space-between;margin:32px 0 24px}.rail:before,.progress{content:"";position:absolute;left:8.33%;top:19px;height:2px;background:var(--rule);width:83.34%}.progress{background:var(--red);transition:width .6s;width:0}.stage{z-index:1;flex:1;font-size:14px;line-height:1.2}.stage b{font:14px/38px monospace;display:block;width:40px;height:40px;background:#fcfbf6;border:1px solid var(--rule);border-radius:50%;margin:0 auto 10px}.stage.done b{color:var(--red);border-color:var(--red)}
-.sample{padding:26px;min-height:210px;display:grid;align-content:center}.sheet{background:#fffef9;padding:20px;box-shadow:0 2px 6px #30271716;max-width:390px;margin:auto;width:100%;border:1px solid var(--rule);font:15px/1.55 monospace;animation:arrive .4s ease-out}.sheet .num{display:block;border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:12px}.sheet mark,mark{background:#f9ddc9;color:#712313}.sheet i{display:inline-block;background:var(--red);width:3%;margin-right:1%;vertical-align:middle}.actions{margin-top:22px}.panel .button{font-size:15px;padding:11px 20px}.actions .chip{padding:10px 15px}.examples{gap:7px;margin-top:12px}.examples .chip{padding:6px 11px;font-size:13px}.query{display:flex;gap:8px;max-width:860px;margin-top:20px}.query input{flex:1;min-width:0}.panel input,.panel select{background:#fffef9;border:1px solid #aaa89e;border-radius:4px;padding:10px;font-size:16px;width:100%}.answer{background:var(--wash);padding:22px;align-self:start}.answer p{font:23px/1.35 Georgia;letter-spacing:-.02em;color:var(--ink);margin:15px 0}.rank{border-top:1px solid var(--rule);padding:14px 0;scroll-margin-top:30px}.rank p{font-size:15px;margin-top:5px}.rank:target,.rank:focus{background:#fff0dd}.rank b{font-weight:500}.results{align-items:start;grid-template-columns:1fr 1.25fr}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fields label{font-size:14px}.fields input,.fields select{display:block;margin-top:5px}.meterbox{background:var(--wash);padding:25px}.big{font:clamp(38px,4vw,59px) Georgia;letter-spacing:-.05em}.bar{height:20px;display:flex;margin:16px 0 20px;background:#d6d3c8}.bar span{transition:width .25s}.bar span:first-child,.sw1{background:var(--red)}.bar span:nth-child(2),.sw2{background:#28655e}.bar span:nth-child(3),.sw3{background:#9e8251}.meterbox .between{font-size:15px;margin:6px 0}.key{display:inline-block;width:10px;height:10px;margin-right:8px}.meterbox strong{font-weight:500}.meterbox p{margin-top:16px}.story p{margin-left:0;max-width:66ch}.story summary{line-height:1.14}.story .num{display:block;margin-bottom:10px}.story summary:after{flex:none}.eyeline{font:12px monospace;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
-@keyframes arrive{from{opacity:0;transform:translateY(7px)}}
-@media(max-width:930px){.split{grid-template-columns:1fr}.labhead{align-items:start;flex-direction:column}.panel p{max-width:none}.hero .label{max-width:46%}.hero .links{gap:16px}}
-@media(max-width:800px){.hero .label{max-width:none}.labhead h2{margin-bottom:5px}.labhead{margin-bottom:18px}.modes{display:grid;width:100%;grid-template-columns:1fr 1fr}.modes a{text-align:center}.hero{padding:46px 0 30px}.node{font-size:13px}.hero p{width:100%}nav{gap:13px}#journal h2{margin-bottom:28px}}
-@media(max-width:590px){main,header,footer{width:91%}nav{gap:12px;font-size:13px}nav a:last-child{display:none}.panel{padding:18px 14px}.panel p{font-size:15px}.nodes{padding:0 1%;margin:0 -6px;min-height:260px;grid-template-columns:repeat(3,30%)}.wires{inset:0 1%;width:98%}.node{font-size:12px;padding:3px;min-height:58px}.modes a{padding:8px 4px;font-size:13px}.stage{font-size:11px}.stage b{width:32px;height:32px;line-height:30px}.rail:before,.progress{top:15px}.rail{margin:23px -7px 12px}.sample,.meterbox,.answer{padding:15px}.sheet{font-size:13px;padding:14px}.query{flex-wrap:wrap}.query input{flex-basis:100%}.fields{gap:10px}.fields label{font-size:13px}.fields select{padding:10px 4px}.hero .label{font-size:10px}.answer p{font-size:21px}.hero .links{font-size:14px}.hero .button{padding:13px 16px}.story summary{font-size:24px}summary{overflow-wrap:anywhere}}
-@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+<title>Nairit Bandyopadhyay — AI Systems Engineer</title>
+<meta name="description" content="Nairit Bandyopadhyay, AI engineer based in Luxembourg. Engineering notes and a case study on private document intelligence, retrieval and local inference.">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;--blue:#2348c7;--navy:#101d35;--muted:#505b6c;--line:#d5d9de;--pale:#f6f7fa;background:#fcfcfa;color:var(--navy);font:17px/1.6 Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}a:hover,button:hover{color:var(--blue)}button,input,select{font:inherit;color:inherit}button{background:none;cursor:pointer;border:none;padding:0}button:disabled{opacity:.5}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e29b21;outline-offset:3px}h1,h2,h3,h4,p,figure,dl,dd{margin:0}h1,h2,h3,h4{font:400 1em/1.07 Georgia,'Times New Roman',serif;letter-spacing:-.043em;text-wrap:balance}p{color:var(--muted)}.wrap{width:min(88%,1216px);margin:auto}.row,.brand,nav,.actions,.linkedin,.primary{display:flex;align-items:center;justify-content:space-between}.brand{gap:10px;font-weight:600;letter-spacing:-.045em;font-size:19px}.brand svg{color:var(--blue);width:29px}header{border-bottom:1px solid var(--line);position:relative;z-index:3}header .row{height:84px}nav{gap:clamp(16px,2.7vw,46px)}nav,.linkedin,.actions,#toggle{font-size:15px}.linkedin,.primary{justify-content:center;gap:8px}.arr{width:17px;height:17px}.linkedin .arr{transform:rotate(-45deg)}#toggle{display:none}.hero{display:grid;grid-template-columns:52% 48%;align-items:center;min-height:min(680px,50vw);padding:64px 0 70px}.cap,.eyebrow,figcaption,.axis,.prose dt,.num,time{font:12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.095em;color:var(--blue)}.eyebrow{display:flex;align-items:center;gap:12px}.eyebrow span{width:26px;height:1px;background:var(--blue)}h1{font-size:clamp(64px,7.15vw,102px);letter-spacing:-.06em;line-height:.99;margin:30px 0 25px}em{color:var(--blue);font-weight:400}.hero p{font-size:clamp(18px,1.45vw,21px);line-height:1.55;max-width:470px;letter-spacing:-.012em}.hero figure{width:107%;margin-left:-2%;pointer-events:none}.plate{display:block;width:100%;height:auto}.hero figcaption{text-align:center;color:#646f86;font-size:11px}.actions{justify-content:start;gap:30px;margin-top:35px}.primary{background:var(--blue);color:white;padding:13px 22px;gap:20px;border-radius:4px;transition:background .2s}.primary:hover{color:white;background:#143595}.quiet{border-bottom:1px solid #aeb5be}.quiet:hover{border-color:currentColor}h2{font-size:clamp(42px,4.85vw,70px)}h3{font-size:clamp(32px,3vw,44px)}h4{font-size:29px}
+.dark{background:#101c32;color:#f8faff;padding:65px 0 86px}.dark .cap{color:#a7bce9}.dark>.wrap>.cap{border-bottom:1px solid #ffffff36;padding-bottom:22px;margin-bottom:43px}.dark h2{max-width:1050px;text-wrap:initial}.intro{font-size:20px;max-width:740px;color:#c1cada;margin:25px 0 33px}.scope{display:flex;gap:6%;font-size:15px;color:#d4ddeb}.scope b{display:block;font:12px monospace;text-transform:uppercase;color:#92abdc;margin-bottom:6px;letter-spacing:.075em}
+.diagram{margin-top:76px}.diagram h3{font-size:36px}.diagram button,.demotop button{color:#c4d6ff}.diagram button:hover,.demotop button:hover{color:white}.diagram .row button,.demotop button{font-size:14px;border-bottom:1px solid #6c80a7;padding:4px 0}
+#schematic{margin:25px 0 0;border-block:1px solid #465573;background-image:radial-gradient(#91a7d129 .8px,transparent 1px);background-size:15px 15px;padding:20px 0}.lane{display:grid;grid-template-columns:16% repeat(4,1fr);align-items:center;padding:15px 0}.axis{color:#9baed4}.station{position:relative;padding:14px 5px;background:#152640;border:1px solid #435574;width:82%;justify-self:end;font-size:15px;line-height:1.35;min-height:60px;border-radius:3px}.station:not(:nth-child(2)):before{content:'';position:absolute;top:50%;right:100%;width:22%;background:#7892bc;height:1px}.station:not(:nth-child(2)):after{content:'';position:absolute;top:calc(50% - 3px);left:-6px;width:6px;height:6px;border:solid #7892bc;border-width:1px 1px 0 0;transform:rotate(45deg)}.station[aria-pressed=true]{background:#e2ebff;color:#152653;border-color:#e2ebff}.station[aria-pressed=true]:hover{color:#152653}.bottom{font-size:13px;color:#acbad4;border-top:1px solid #394963;padding-top:14px}
+.reading,.cv{display:grid;grid-template-columns:30% 1fr;gap:5%;padding:98px 0}.reading aside{align-self:start;position:sticky;top:52px;font-size:15px}.reading aside .cap{margin-bottom:20px}.reading aside a{display:block;padding:11px 0;color:var(--muted)}.reading aside a.active,.reading aside a:hover{color:var(--blue)}.prose{min-width:0;max-width:730px}.prose section+section{padding-top:55px;margin-top:58px;border-top:1px solid var(--line)}.prose h3{margin:16px 0 24px}.prose p,.cv p,.story p{font-size:18px;line-height:1.74;margin:16px 0}.evidence,.exhibit{padding:30px;background:#eef2f8;margin:30px 0}.evidence figcaption{font-size:11px}.paper{margin:22px 0;background:white;box-shadow:0 6px 12px #1637660c;padding:30px 28px;display:flex;grid-gap:26px;font:20px Georgia}.paper p{font:18px/1.55 Georgia;margin:10px 0 0}.seal{color:var(--blue);white-space:nowrap}mark{background:#ffe5a0;color:#122245}.prose dl{display:grid;grid-template-columns:30% 1fr;font-size:15px;gap:15px;border-top:1px solid var(--line);padding-top:24px;margin-top:30px}
+#writing{padding:85px 0 92px;background:#eef2f8}#writing h2,.cv h2{margin-top:14px}.notes{margin-top:44px}.story{border-top:1px solid #bac4d3}.story:last-child{border-bottom:1px solid #bac4d3}summary{list-style:none;display:flex;align-items:center;gap:16px;cursor:pointer}summary::-webkit-details-marker{display:none}summary:after{content:'+';font:24px Arial;margin-left:auto}details[open] summary:after{content:'−'}summary:hover{color:var(--blue)}.story summary{font:clamp(26px,2.6vw,38px)/1.15 Georgia;letter-spacing:-.03em;padding:27px 0}.story summary>span{display:grid;grid-template-columns:25% 1fr;align-items:center;width:100%}.story p{max-width:720px;margin:0 4% 18px 24%}.story p:last-child{padding-bottom:22px}.story a,.prose a,.reset button{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.cv{border-bottom:1px solid var(--line);padding:80px 0}.cv article{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cv article+article,#about article{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}.cv article p{margin:6px 0 0;font-size:16px}.cv h3{font-size:29px}time{color:#505f75;white-space:nowrap;letter-spacing:0}#about p:first-child{margin-top:0}footer{padding:45px 0}
+input,select{background:white;border:1px solid #b8c5d5;border-radius:4px;padding:10px;font-size:16px;min-width:0;max-width:100%}input[type=checkbox]{accent-color:var(--blue)}small{font-size:13px;line-height:1.55;color:var(--muted);display:block}.exhibit h4{margin:10px 0}.exhibit summary{font-size:15px}.exhibit details{border-block:1px solid #cad4e5;padding:12px 0}.exhibit .reset{gap:10px;font-size:14px}#estimate{margin:22px 0;font-size:15px}#estimate strong{font:38px Georgia;letter-spacing:-.04em}.meter{height:13px;display:flex;overflow:hidden;background:#d6deeb;margin:12px 0 16px}.meter div{transition:width .25s}.k0{background:#2b50c6}.k1{background:#1b897f}.k2{background:#9e763b}.square{width:10px;height:10px;display:inline-block;margin-right:8px}.budget{margin-top:13px;font-weight:600}
+#vera{margin-top:62px;scroll-margin-top:8px}.demotop i{color:#7183a5;font-weight:400}.demotop h3{font-size:36px}.hint{font-size:15px;margin:12px 0 24px;color:#bdcbe6;max-width:785px}@media(max-width:1030px){nav{gap:15px}nav,.linkedin{font-size:14px}.wrap{width:91%}.actions{gap:17px}.hero p{max-width:95%}.reading,.cv{grid-template-columns:24% 1fr;gap:4%}.station{font-size:13px}.reading aside{font-size:13px}}
+@media(max-width:880px){header .row{height:70px}header .linkedin,nav,.reading aside{display:none}#toggle{display:block}nav.visible{position:absolute;display:grid;top:100%;left:0;right:0;background:#fcfcfa;border-bottom:1px solid #b6c4df;padding:24px 5%;font-size:18px}.hero{grid-template-columns:56% 44%;padding:58px 0}.hero figure{margin-left:-7%}.hero figcaption{font-size:9px}.hero p{font-size:17px}.actions{font-size:14px}.actions .primary{padding:12px 15px;gap:12px}h1{font-size:7.8vw}.reading,.cv{display:block;padding:62px 0}.prose{margin:auto}.cv h2{margin-bottom:36px}.axis{grid-column:1/-1;margin-bottom:12px}.lane{grid-template-columns:repeat(4,1fr);padding:10px 0}.station{width:88%}.station:not(:nth-child(2)):before{width:14%}.station:first-of-type{justify-self:start;width:100%}.story summary>span{display:block}.story .num{display:block;margin-bottom:12px}.story p{margin-left:0}.wide{display:none}.scope{flex-wrap:wrap;gap:15px 26px}}
+@media(max-width:680px){.hero{display:flex;flex-direction:column;align-items:stretch;padding:52px 0 28px}.hero figure{width:95%;max-width:390px;margin:24px auto 0}.wrap{width:89%}.eyebrow,.cap{font-size:11px}.eyebrow{letter-spacing:.06em}h1{font-size:clamp(46px,13.3vw,78px);margin:23px 0 18px}.hero p{max-width:100%}.hero figcaption{font-size:9px}.brand{font-size:17px;gap:7px}.brand svg{width:24px}.actions{margin-top:24px;gap:18px;flex-wrap:wrap}.dark,#writing{padding:45px 0}.dark>.wrap>.cap{margin-bottom:28px}.dark h2,h2{font-size:39px}.intro{font-size:17px;margin:18px 0 25px}.scope{font-size:14px}.scope b{font-size:11px;margin:0}.demotop h3,.diagram h3{font-size:27px}.demotop button,.diagram .row button{font-size:12px}.demotop,.diagram .row{gap:12px;flex-wrap:wrap}#vera,.diagram{margin-top:46px}.hint{font-size:14px}.lane{grid-template-columns:1fr 1fr;gap:7px}.axis{margin:0}.station,.station:first-of-type{width:100%;min-height:48px}.station:not(:nth-child(2)):before,.station:not(:nth-child(2)):after{display:none}.prose p,.cv p,.story p{font-size:17px}.exhibit,.evidence{padding:18px;margin-inline:-2vw}.paper{padding:17px;display:block}.paper p{font-size:16px}.prose dl{display:block}.prose dt{margin:16px 0 4px}.cv article{flex-direction:column;gap:4px}.cv h3{font-size:25px}.cv article p{font-size:15px}.story summary{font-size:24px}footer{flex-direction:column;gap:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+video{display:block;width:100%;height:auto;aspect-ratio:8/5;background:#0b1528;border-radius:6px;box-shadow:0 18px 58px #0002}.transcript{font-size:15px;margin-top:12px;border-bottom:1px solid #ffffff3b;padding:12px 0}.transcript summary{color:#c3d6fa}.transcript p{color:#dbe5f5;max-width:820px;margin:12px 0}.transcript b{font:14px monospace;margin-right:8px;color:#99baff}.station{display:grid;place-items:center;text-align:center;color:#e3eaff}.lane{grid-template-columns:19% repeat(4,1fr)}.bottom{border:0}.actions .primary{gap:12px}.keys{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;margin:20px 0 25px}.exhibit .row{font-size:15px}.exhibit small{margin-top:24px}.comparison{border-top:1px solid var(--line);margin:28px 0;padding-top:22px}.comparison>div+div{display:grid;grid-template-columns:35% 1fr;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);font-size:15px}.comparison b{font:34px Georgia;color:var(--blue)}.diagram .hint{max-width:740px}.hero .primary{white-space:nowrap}#vera{scroll-margin-top:20px}.hero .quiet{white-space:nowrap}
+@media(max-width:880px){.lane{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.lane{grid-template-columns:1fr}.station,.station:first-of-type{min-height:0;padding:7px;line-height:1.2;font-size:14px}.station:not(:nth-child(2)):before{content:'';display:block;position:absolute;top:-8px;width:1px;left:50%;height:8px}.station:not(:nth-child(2)):after{display:none}.diagram h3{font-size:30px}.demotop{display:block}.demotop h3{font-size:29px;margin-bottom:7px}.demotop .cap{font-size:10px}.comparison b{font-size:26px}.comparison>div+div{grid-template-columns:38% 1fr;font-size:14px}.actions{gap:15px}.actions .primary{padding:12px}.evidence .row{gap:12px}.hero figure{margin-top:12px}video{width:108%;margin-left:-4%}.transcript{margin-top:12px}}
+@media(max-width:360px){.actions{font-size:13px;gap:11px}}
+@media(min-width:681px){#vera{max-width:min(100%,max(720px,116vh));margin-inline:auto}#vera .hint{max-width:950px}}
+@media(max-height:700px) and (min-width:681px){#vera{max-width:min(100%,108vh)}}
+#film{scroll-margin:20px}.diagram .axis{letter-spacing:.045em}
 </style>
-<header><a class="logo" href="#" aria-label="Home">NB<span>.</span></a><nav><a href="#lab">AI Lab</a><a href="#work">Work</a><a href="#journal">Journal</a><a href="#experience">Experience</a><a href="#contact">Contact <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(90deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></nav></header>
+</head>
+<body id="home">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><symbol id="arrow" viewBox="0 0 20 20"><path d="M2 10H18M11 3L18 10L11 17" stroke="currentColor" stroke-width="1.5" fill="none"/></symbol></svg>
+<header><div class="wrap row">
+<a href="#home" class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M2 10 18 2 34 10 18 18ZM2 15 18 23 34 15V20L18 28 2 20ZM2 23 18 31 34 23V27L18 35 2 27Z"/></svg>Nairit Bandyopadhyay</a>
+<nav id="menu"><a href="#engineering">Engineering</a><a href="#writing">Research &amp; Writing</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+<a href="https://www.linkedin.com/in/nairitbandy/" class="linkedin">LinkedIn <svg aria-hidden="true" class="arr"><use href="#arrow"/></svg></a>
+<button id="toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
 <main>
-<div class="hero">
-<div class="label">AI Engineer · Enterprise AI Systems &amp; Architecture</div>
-<h1>Nairit<br><em>Bandyopadhyay</em></h1>
-<p>Based in Luxembourg, I build private, multilingual AI systems that help teams in regulated industries find answers in complex documents and verify the evidence.</p>
-<div class="links"><a class="button" href="#lab">Explore the AI Lab ↓</a><a class="external" href="https://www.linkedin.com/in/nairitbandy/">LinkedIn <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(0deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-<figure><canvas width="1500" height="1180" aria-label="A mathematical landscape drawn with vermilion contour lines"></canvas><figcaption><span>Fig. 01 &nbsp; / &nbsp; Signal landscape</span><span>+ &nbsp; + &nbsp; +</span></figcaption></figure>
+<div class="hero wrap">
+<div><div class="eyebrow"><span></span> AI Engineer &nbsp; / &nbsp; Luxembourg</div>
+<h1>AI systems for<br><em>sensitive data.</em></h1>
+<p>I’m Nairit. I build document search and language model systems that run inside an organisation’s own infrastructure.</p>
+<div class="actions"><a class="primary" href="#vera"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path fill="currentColor" d="M1 1L11 7L1 13Z"/></svg> Watch Vera</a><a class="quiet" href="#engineering">Read the case study</a></div>
 </div>
-<section id="lab" aria-labelledby="labTitle">
-<div class="labhead"><h2 id="labTitle">AI Lab</h2><div class="modes" aria-label="Lab views">
-<a href="#architecture">Architecture</a><a href="#pipeline">Pipeline</a><a href="#retrieval">RAG playground</a><a href="#memory">GPU memory</a>
-</div></div>
-<div class="panel" id="architecture">
-<div class="num">01 / Interactive system map</div>
-<h3>Inside a document AI platform</h3>
-<p>Follow the arrows from a file to a search result or a cited answer. Select a component to see what it does and where it can fail.</p>
-<div class="split">
-<div class="gridpaper nodes" id="nodes">
-<svg class="wires" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
-<defs><marker id="tip" markerWidth="6" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0 5 3 0 6Z" fill="#806b56"/></marker></defs>
-<path d="M150 250H88" fill="none" stroke="#806b56" stroke-width="1.45" marker-end="url(#tip)"/>
-<g fill="none" stroke="#806b56" stroke-width="1.45" marker-end="url(#tip)"><path d="M42 50H104"/><path d="M150 50H212"/><path d="M258 50V150H196"/><path d="M258 150V212"/><path d="M258 250H196"/></g>
-<circle cx="258" cy="150" r="3" fill="#b63419"/>
-</svg></div>
-<div id="component" aria-live="polite"></div></div>
-<div class="note between"><span class="fine">Illustrative architecture · Two independent search paths</span><a href="#pipeline">Follow a document ↓</a></div>
+<figure><svg class="plate" viewBox="0 0 620 534" role="img" aria-label="Exploded view of a printed document, its extracted passages and a vector index" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="glass" x2="0.85" y2="1"><stop stop-color="#f4f9ff"/><stop offset="1" stop-color="#adc4fd"/></linearGradient>
+<linearGradient id="paper" x2="0.9" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e1eaff"/></linearGradient>
+<linearGradient id="blue" x2="0.25" y2="1"><stop stop-color="#668eff"/><stop offset="1" stop-color="#173ed0"/></linearGradient>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#254abe" opacity=".29"/></pattern>
+<pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 16V0H16" stroke="#fff" opacity=".48" fill="none"/></pattern>
+<filter id="shade" x="-60%" y="-70%" width="220%" height="260%"><feGaussianBlur stdDeviation="17"/></filter>
+<path id="rect" d="M0 0H280V338H0Z"/>
+<g id="plus" stroke="#5573ba" stroke-width="1"><path d="M-5 0H5M0 -5V5"/></g>
+</defs>
+<path fill="url(#dots)" opacity=".68" d="M12 85H613V460H12Z"/>
+<g stroke="#829bd4" stroke-width=".75" fill="none" opacity=".7">
+<path d="M14 349L553 69M71 48L609 328M14 167L582 463M575 168L28 453" stroke-dasharray="4 5"/>
+<path d="M48 174V363M312 36V226M570 170V360M306 310V506" stroke-dasharray="2 5"/>
+</g>
+<g><use href="#plus" x="48" y="102"/><use href="#plus" x="570" y="102"/><use href="#plus" x="48" y="450"/><use href="#plus" x="570" y="450"/></g>
+<g transform="matrix(.92 .48 -.78 .406 312 247)" filter="url(#shade)"><use href="#rect" fill="#233f8b" opacity=".23"/></g>
+<g transform="matrix(.92 .48 -.78 .406 312 222)"><use href="#rect" fill="#193baf" fill-opacity="1" stroke="#96aefb" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 218)"><use href="#rect" fill="#193baf" fill-opacity="1" stroke="#96aefb" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 214)"><use href="#rect" fill="#193baf" fill-opacity="1" stroke="#96aefb" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 210)"><use href="#rect" fill="#193baf" fill-opacity="1" stroke="#96aefb" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 206)"><use href="#rect" fill="#193baf" fill-opacity="1" stroke="#96aefb" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 202)"><use href="#rect" fill="#193baf" fill-opacity="1" stroke="#96aefb" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 198)"><use href="#rect" fill="url(#blue)" fill-opacity="1" stroke="#244ad4" stroke-width="1.25"/>
+<use href="#rect" fill="url(#grid)"/>
+<circle cx="10" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="10" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="10" cy="204" r="1.8" fill="white" opacity=".68"/>
+<circle cx="10" cy="216" r="1" fill="white" opacity=".68"/>
+<circle cx="10" cy="240" r="1.8" fill="white" opacity=".68"/>
+<circle cx="10" cy="252" r="1.8" fill="white" opacity=".68"/>
+<circle cx="10" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="10" cy="288" r="1" fill="white" opacity=".68"/>
+<circle cx="10" cy="324" r="2.4" fill="white" opacity=".68"/>
+<circle cx="22" cy="192" r="1.8" fill="white" opacity=".68"/>
+<circle cx="22" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="22" cy="240" r="2.4" fill="white" opacity=".68"/>
+<circle cx="22" cy="252" r="1.8" fill="white" opacity=".68"/>
+<circle cx="22" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="22" cy="276" r="2.4" fill="white" opacity=".68"/>
+<circle cx="22" cy="288" r="1" fill="white" opacity=".68"/>
+<circle cx="22" cy="324" r="1.8" fill="white" opacity=".68"/>
+<circle cx="34" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="34" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="34" cy="228" r="2.4" fill="white" opacity=".68"/>
+<circle cx="34" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="34" cy="300" r="1.8" fill="white" opacity=".68"/>
+<circle cx="34" cy="324" r="1" fill="white" opacity=".68"/>
+<circle cx="46" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="46" cy="192" r="1" fill="white" opacity=".68"/>
+<circle cx="46" cy="216" r="1" fill="white" opacity=".68"/>
+<circle cx="46" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="46" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="46" cy="252" r="1" fill="white" opacity=".68"/>
+<circle cx="46" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="46" cy="276" r="1.8" fill="white" opacity=".68"/>
+<circle cx="46" cy="288" r="2.4" fill="white" opacity=".68"/>
+<circle cx="46" cy="312" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="192" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="204" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="216" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="240" r="1.8" fill="white" opacity=".68"/>
+<circle cx="58" cy="252" r="2.4" fill="white" opacity=".68"/>
+<circle cx="58" cy="288" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="300" r="1" fill="white" opacity=".68"/>
+<circle cx="58" cy="324" r="1" fill="white" opacity=".68"/>
+<circle cx="70" cy="216" r="1" fill="white" opacity=".68"/>
+<circle cx="70" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="70" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="70" cy="300" r="1.8" fill="white" opacity=".68"/>
+<circle cx="82" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="82" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="82" cy="216" r="2.4" fill="white" opacity=".68"/>
+<circle cx="82" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="82" cy="240" r="1.8" fill="white" opacity=".68"/>
+<circle cx="82" cy="252" r="2.4" fill="white" opacity=".68"/>
+<circle cx="82" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="82" cy="276" r="2.4" fill="white" opacity=".68"/>
+<circle cx="82" cy="288" r="1.8" fill="white" opacity=".68"/>
+<circle cx="82" cy="300" r="1" fill="white" opacity=".68"/>
+<circle cx="82" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="94" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="94" cy="192" r="1.8" fill="white" opacity=".68"/>
+<circle cx="94" cy="204" r="2.4" fill="white" opacity=".68"/>
+<circle cx="94" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="94" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="94" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="94" cy="252" r="1.8" fill="white" opacity=".68"/>
+<circle cx="94" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="94" cy="312" r="1" fill="white" opacity=".68"/>
+<circle cx="106" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="106" cy="192" r="1.8" fill="white" opacity=".68"/>
+<circle cx="106" cy="204" r="2.4" fill="white" opacity=".68"/>
+<circle cx="106" cy="216" r="2.4" fill="white" opacity=".68"/>
+<circle cx="106" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="106" cy="252" r="1" fill="white" opacity=".68"/>
+<circle cx="106" cy="264" r="1.8" fill="white" opacity=".68"/>
+<circle cx="106" cy="276" r="2.4" fill="white" opacity=".68"/>
+<circle cx="106" cy="312" r="1" fill="white" opacity=".68"/>
+<circle cx="118" cy="192" r="1.8" fill="white" opacity=".68"/>
+<circle cx="118" cy="204" r="1" fill="white" opacity=".68"/>
+<circle cx="118" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="118" cy="240" r="2.4" fill="white" opacity=".68"/>
+<circle cx="118" cy="252" r="2.4" fill="white" opacity=".68"/>
+<circle cx="118" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="118" cy="288" r="1.8" fill="white" opacity=".68"/>
+<circle cx="118" cy="300" r="2.4" fill="white" opacity=".68"/>
+<circle cx="118" cy="312" r="1" fill="white" opacity=".68"/>
+<circle cx="118" cy="324" r="1" fill="white" opacity=".68"/>
+<circle cx="130" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="130" cy="216" r="2.4" fill="white" opacity=".68"/>
+<circle cx="130" cy="240" r="1.8" fill="white" opacity=".68"/>
+<circle cx="130" cy="252" r="2.4" fill="white" opacity=".68"/>
+<circle cx="130" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="130" cy="276" r="2.4" fill="white" opacity=".68"/>
+<circle cx="130" cy="288" r="2.4" fill="white" opacity=".68"/>
+<circle cx="130" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="130" cy="324" r="1.8" fill="white" opacity=".68"/>
+<circle cx="142" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="142" cy="204" r="2.4" fill="white" opacity=".68"/>
+<circle cx="142" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="142" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="142" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="142" cy="252" r="1.8" fill="white" opacity=".68"/>
+<circle cx="142" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="142" cy="276" r="1.8" fill="white" opacity=".68"/>
+<circle cx="142" cy="300" r="1" fill="white" opacity=".68"/>
+<circle cx="142" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="142" cy="324" r="1.8" fill="white" opacity=".68"/>
+<circle cx="154" cy="180" r="1.8" fill="white" opacity=".68"/>
+<circle cx="154" cy="228" r="2.4" fill="white" opacity=".68"/>
+<circle cx="154" cy="252" r="1" fill="white" opacity=".68"/>
+<circle cx="154" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="154" cy="276" r="1" fill="white" opacity=".68"/>
+<circle cx="154" cy="288" r="2.4" fill="white" opacity=".68"/>
+<circle cx="154" cy="300" r="1" fill="white" opacity=".68"/>
+<circle cx="154" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="166" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="166" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="166" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="166" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="166" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="166" cy="288" r="1" fill="white" opacity=".68"/>
+<circle cx="166" cy="300" r="1.8" fill="white" opacity=".68"/>
+<circle cx="166" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="166" cy="324" r="1" fill="white" opacity=".68"/>
+<circle cx="178" cy="204" r="2.4" fill="white" opacity=".68"/>
+<circle cx="178" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="178" cy="228" r="2.4" fill="white" opacity=".68"/>
+<circle cx="178" cy="240" r="2.4" fill="white" opacity=".68"/>
+<circle cx="178" cy="276" r="1" fill="white" opacity=".68"/>
+<circle cx="178" cy="288" r="1.8" fill="white" opacity=".68"/>
+<circle cx="178" cy="300" r="2.4" fill="white" opacity=".68"/>
+<circle cx="178" cy="312" r="1" fill="white" opacity=".68"/>
+<circle cx="190" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="190" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="190" cy="252" r="1.8" fill="white" opacity=".68"/>
+<circle cx="190" cy="276" r="1.8" fill="white" opacity=".68"/>
+<circle cx="190" cy="288" r="1.8" fill="white" opacity=".68"/>
+<circle cx="190" cy="300" r="1.8" fill="white" opacity=".68"/>
+<circle cx="190" cy="324" r="2.4" fill="white" opacity=".68"/>
+<circle cx="202" cy="180" r="1" fill="white" opacity=".68"/>
+<circle cx="202" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="202" cy="204" r="2.4" fill="white" opacity=".68"/>
+<circle cx="202" cy="264" r="1.8" fill="white" opacity=".68"/>
+<circle cx="202" cy="276" r="1" fill="white" opacity=".68"/>
+<circle cx="202" cy="288" r="1" fill="white" opacity=".68"/>
+<circle cx="202" cy="300" r="2.4" fill="white" opacity=".68"/>
+<circle cx="202" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="202" cy="324" r="1" fill="white" opacity=".68"/>
+<circle cx="214" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="214" cy="192" r="1.8" fill="white" opacity=".68"/>
+<circle cx="214" cy="216" r="2.4" fill="white" opacity=".68"/>
+<circle cx="214" cy="240" r="2.4" fill="white" opacity=".68"/>
+<circle cx="214" cy="264" r="1.8" fill="white" opacity=".68"/>
+<circle cx="214" cy="276" r="2.4" fill="white" opacity=".68"/>
+<circle cx="214" cy="300" r="1" fill="white" opacity=".68"/>
+<circle cx="214" cy="324" r="1" fill="white" opacity=".68"/>
+<circle cx="226" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="226" cy="240" r="1" fill="white" opacity=".68"/>
+<circle cx="226" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="226" cy="288" r="1.8" fill="white" opacity=".68"/>
+<circle cx="226" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="226" cy="324" r="2.4" fill="white" opacity=".68"/>
+<circle cx="238" cy="180" r="2.4" fill="white" opacity=".68"/>
+<circle cx="238" cy="192" r="1" fill="white" opacity=".68"/>
+<circle cx="238" cy="204" r="1.8" fill="white" opacity=".68"/>
+<circle cx="238" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="238" cy="228" r="1.8" fill="white" opacity=".68"/>
+<circle cx="238" cy="240" r="1.8" fill="white" opacity=".68"/>
+<circle cx="238" cy="252" r="1.8" fill="white" opacity=".68"/>
+<circle cx="238" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="238" cy="288" r="2.4" fill="white" opacity=".68"/>
+<circle cx="238" cy="300" r="1.8" fill="white" opacity=".68"/>
+<circle cx="238" cy="312" r="1.8" fill="white" opacity=".68"/>
+<circle cx="250" cy="180" r="1.8" fill="white" opacity=".68"/>
+<circle cx="250" cy="192" r="1" fill="white" opacity=".68"/>
+<circle cx="250" cy="228" r="1" fill="white" opacity=".68"/>
+<circle cx="250" cy="252" r="2.4" fill="white" opacity=".68"/>
+<circle cx="250" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="250" cy="276" r="2.4" fill="white" opacity=".68"/>
+<circle cx="250" cy="288" r="1" fill="white" opacity=".68"/>
+<circle cx="250" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="262" cy="192" r="2.4" fill="white" opacity=".68"/>
+<circle cx="262" cy="204" r="2.4" fill="white" opacity=".68"/>
+<circle cx="262" cy="216" r="1.8" fill="white" opacity=".68"/>
+<circle cx="262" cy="264" r="1" fill="white" opacity=".68"/>
+<circle cx="262" cy="276" r="1" fill="white" opacity=".68"/>
+<circle cx="262" cy="288" r="2.4" fill="white" opacity=".68"/>
+<circle cx="262" cy="300" r="2.4" fill="white" opacity=".68"/>
+<circle cx="262" cy="312" r="1" fill="white" opacity=".68"/>
+<circle cx="274" cy="180" r="1.8" fill="white" opacity=".68"/>
+<circle cx="274" cy="192" r="1" fill="white" opacity=".68"/>
+<circle cx="274" cy="204" r="1" fill="white" opacity=".68"/>
+<circle cx="274" cy="228" r="1" fill="white" opacity=".68"/>
+<circle cx="274" cy="252" r="2.4" fill="white" opacity=".68"/>
+<circle cx="274" cy="264" r="2.4" fill="white" opacity=".68"/>
+<circle cx="274" cy="276" r="1" fill="white" opacity=".68"/>
+<circle cx="274" cy="312" r="2.4" fill="white" opacity=".68"/>
+<circle cx="274" cy="324" r="1.8" fill="white" opacity=".68"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 153)"><use href="#rect" fill="url(#glass)" fill-opacity="0.8" stroke="#244ad4" stroke-width="1.25"/>
+<path d="M13 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M27 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M41 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M55 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M69 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M83 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M97 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M111 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M125 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M139 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M153 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M167 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M181 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M195 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M209 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M223 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M237 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M251 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M265 12V324" stroke="#6286f4" stroke-dasharray="2 4"/>
+<path d="M151 251L174 268" stroke="#244de6" opacity=".6"/>
+<circle cx="151" cy="251" r="3" fill="#2346d6"/>
+<circle cx="59" cy="283" r="3" fill="#2346d6"/>
+<path d="M51 147L68 160" stroke="#244de6" opacity=".6"/>
+<path d="M51 147L78 145" stroke="#244de6" opacity=".6"/>
+<circle cx="51" cy="147" r="3" fill="#2346d6"/>
+<path d="M50 189L55 215" stroke="#244de6" opacity=".6"/>
+<path d="M50 189L68 160" stroke="#244de6" opacity=".6"/>
+<circle cx="50" cy="189" r="3" fill="#2346d6"/>
+<path d="M254 284L256 253" stroke="#244de6" opacity=".6"/>
+<circle cx="254" cy="284" r="3" fill="#2346d6"/>
+<path d="M135 291L144 299" stroke="#244de6" opacity=".6"/>
+<path d="M135 291L146 302" stroke="#244de6" opacity=".6"/>
+<path d="M135 291L151 298" stroke="#244de6" opacity=".6"/>
+<circle cx="135" cy="291" r="3" fill="#2346d6"/>
+<path d="M204 232L210 224" stroke="#244de6" opacity=".6"/>
+<path d="M204 232L211 217" stroke="#244de6" opacity=".6"/>
+<path d="M204 232L237 240" stroke="#244de6" opacity=".6"/>
+<circle cx="204" cy="232" r="3" fill="#2346d6"/>
+<path d="M203 302L222 298" stroke="#244de6" opacity=".6"/>
+<path d="M203 302L206 323" stroke="#244de6" opacity=".6"/>
+<circle cx="203" cy="302" r="3" fill="#2346d6"/>
+<path d="M206 323L222 298" stroke="#244de6" opacity=".6"/>
+<circle cx="206" cy="323" r="3" fill="#2346d6"/>
+<path d="M191 155L220 151" stroke="#244de6" opacity=".6"/>
+<circle cx="191" cy="155" r="3" fill="#2346d6"/>
+<path d="M144 299L146 302" stroke="#244de6" opacity=".6"/>
+<path d="M144 299L151 298" stroke="#244de6" opacity=".6"/>
+<circle cx="144" cy="299" r="3" fill="#2346d6"/>
+<path d="M256 253L260 246" stroke="#244de6" opacity=".6"/>
+<circle cx="256" cy="253" r="3" fill="#2346d6"/>
+<path d="M126 235L151 250" stroke="#244de6" opacity=".6"/>
+<path d="M126 235L151 251" stroke="#244de6" opacity=".6"/>
+<path d="M126 235L128 185" stroke="#244de6" opacity=".6"/>
+<circle cx="126" cy="235" r="3" fill="#2346d6"/>
+<circle cx="128" cy="185" r="3" fill="#2346d6"/>
+<path d="M222 298L243 318" stroke="#244de6" opacity=".6"/>
+<circle cx="222" cy="298" r="3" fill="#2346d6"/>
+<path d="M151 298L156 286" stroke="#244de6" opacity=".6"/>
+<circle cx="151" cy="298" r="3" fill="#2346d6"/>
+<path d="M188 139L191 155" stroke="#244de6" opacity=".6"/>
+<path d="M188 139L220 151" stroke="#244de6" opacity=".6"/>
+<circle cx="188" cy="139" r="3" fill="#2346d6"/>
+<path d="M32 314L41 307" stroke="#244de6" opacity=".6"/>
+<path d="M32 314L34 287" stroke="#244de6" opacity=".6"/>
+<circle cx="32" cy="314" r="3" fill="#2346d6"/>
+<path d="M30 302L41 307" stroke="#244de6" opacity=".6"/>
+<path d="M30 302L32 314" stroke="#244de6" opacity=".6"/>
+<path d="M30 302L34 287" stroke="#244de6" opacity=".6"/>
+<circle cx="30" cy="302" r="3" fill="#2346d6"/>
+<path d="M146 302L151 298" stroke="#244de6" opacity=".6"/>
+<circle cx="146" cy="302" r="3" fill="#2346d6"/>
+<path d="M20 157L51 147" stroke="#244de6" opacity=".6"/>
+<path d="M20 157L50 189" stroke="#244de6" opacity=".6"/>
+<path d="M20 157L68 160" stroke="#244de6" opacity=".6"/>
+<circle cx="20" cy="157" r="3" fill="#2346d6"/>
+<path d="M115 146L126 149" stroke="#244de6" opacity=".6"/>
+<path d="M115 146L120 160" stroke="#244de6" opacity=".6"/>
+<circle cx="115" cy="146" r="3" fill="#2346d6"/>
+<circle cx="174" cy="268" r="3" fill="#2346d6"/>
+<path d="M50 292L59 283" stroke="#244de6" opacity=".6"/>
+<circle cx="50" cy="292" r="3" fill="#2346d6"/>
+<path d="M220 151L241 137" stroke="#244de6" opacity=".6"/>
+<circle cx="220" cy="151" r="3" fill="#2346d6"/>
+<path d="M55 215L61 231" stroke="#244de6" opacity=".6"/>
+<path d="M55 215L67 228" stroke="#244de6" opacity=".6"/>
+<circle cx="55" cy="215" r="3" fill="#2346d6"/>
+<path d="M38 209L55 215" stroke="#244de6" opacity=".6"/>
+<path d="M38 209L50 189" stroke="#244de6" opacity=".6"/>
+<path d="M38 209L61 231" stroke="#244de6" opacity=".6"/>
+<circle cx="38" cy="209" r="3" fill="#2346d6"/>
+<circle cx="260" cy="246" r="3" fill="#2346d6"/>
+<path d="M126 149L154 136" stroke="#244de6" opacity=".6"/>
+<circle cx="126" cy="149" r="3" fill="#2346d6"/>
+<path d="M256 224L260 246" stroke="#244de6" opacity=".6"/>
+<circle cx="256" cy="224" r="3" fill="#2346d6"/>
+<path d="M61 231L67 228" stroke="#244de6" opacity=".6"/>
+<circle cx="61" cy="231" r="3" fill="#2346d6"/>
+<circle cx="156" cy="286" r="3" fill="#2346d6"/>
+<path d="M243 318L254 284" stroke="#244de6" opacity=".6"/>
+<circle cx="243" cy="318" r="3" fill="#2346d6"/>
+<path d="M154 136L188 139" stroke="#244de6" opacity=".6"/>
+<circle cx="154" cy="136" r="3" fill="#2346d6"/>
+<path d="M68 160L78 145" stroke="#244de6" opacity=".6"/>
+<circle cx="68" cy="160" r="3" fill="#2346d6"/>
+<path d="M196 306L203 302" stroke="#244de6" opacity=".6"/>
+<path d="M196 306L206 323" stroke="#244de6" opacity=".6"/>
+<path d="M196 306L222 298" stroke="#244de6" opacity=".6"/>
+<circle cx="196" cy="306" r="3" fill="#2346d6"/>
+<path d="M41 307L50 292" stroke="#244de6" opacity=".6"/>
+<circle cx="41" cy="307" r="3" fill="#2346d6"/>
+<path d="M211 217L237 240" stroke="#244de6" opacity=".6"/>
+<circle cx="211" cy="217" r="3" fill="#2346d6"/>
+<path d="M237 240L256 253" stroke="#244de6" opacity=".6"/>
+<path d="M237 240L260 246" stroke="#244de6" opacity=".6"/>
+<path d="M237 240L256 224" stroke="#244de6" opacity=".6"/>
+<circle cx="237" cy="240" r="3" fill="#2346d6"/>
+<circle cx="241" cy="137" r="3" fill="#2346d6"/>
+<path d="M210 224L211 217" stroke="#244de6" opacity=".6"/>
+<path d="M210 224L237 240" stroke="#244de6" opacity=".6"/>
+<circle cx="210" cy="224" r="3" fill="#2346d6"/>
+<circle cx="67" cy="228" r="3" fill="#2346d6"/>
+<path d="M151 250L174 268" stroke="#244de6" opacity=".6"/>
+<circle cx="151" cy="250" r="3" fill="#2346d6"/>
+<path d="M78 145L115 146" stroke="#244de6" opacity=".6"/>
+<circle cx="78" cy="145" r="3" fill="#2346d6"/>
+<path d="M120 160L126 149" stroke="#244de6" opacity=".6"/>
+<path d="M120 160L128 185" stroke="#244de6" opacity=".6"/>
+<circle cx="120" cy="160" r="3" fill="#2346d6"/>
+<path d="M34 287L50 292" stroke="#244de6" opacity=".6"/>
+<path d="M34 287L41 307" stroke="#244de6" opacity=".6"/>
+<circle cx="34" cy="287" r="3" fill="#2346d6"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 99)"><use href="#rect" fill="url(#glass)" fill-opacity="0.88" stroke="#244ad4" stroke-width="1.25"/>
+<rect x="19" y="28" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M26 38h89" stroke="#315be1" stroke-width="2"/>
+<path d="M26 48h83" stroke="#315be1" stroke-width="2"/>
+<path d="M26 58h81" stroke="#315be1" stroke-width="2"/>
+<path d="M26 68h102" stroke="#315be1" stroke-width="2"/>
+<rect x="19" y="110" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M26 120h85" stroke="#315be1" stroke-width="2"/>
+<path d="M26 130h96" stroke="#315be1" stroke-width="2"/>
+<path d="M26 140h69" stroke="#315be1" stroke-width="2"/>
+<path d="M26 150h71" stroke="#315be1" stroke-width="2"/>
+<rect x="19" y="192" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M26 202h92" stroke="#315be1" stroke-width="2"/>
+<path d="M26 212h97" stroke="#315be1" stroke-width="2"/>
+<path d="M26 222h96" stroke="#315be1" stroke-width="2"/>
+<path d="M26 232h77" stroke="#315be1" stroke-width="2"/>
+<rect x="19" y="274" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M26 284h84" stroke="#315be1" stroke-width="2"/>
+<path d="M26 294h94" stroke="#315be1" stroke-width="2"/>
+<path d="M26 304h102" stroke="#315be1" stroke-width="2"/>
+<path d="M26 314h65" stroke="#315be1" stroke-width="2"/>
+<rect x="144" y="28" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M151 38h74" stroke="#315be1" stroke-width="2"/>
+<path d="M151 48h97" stroke="#315be1" stroke-width="2"/>
+<path d="M151 58h102" stroke="#315be1" stroke-width="2"/>
+<path d="M151 68h86" stroke="#315be1" stroke-width="2"/>
+<rect x="144" y="110" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M151 120h95" stroke="#315be1" stroke-width="2"/>
+<path d="M151 130h73" stroke="#315be1" stroke-width="2"/>
+<path d="M151 140h100" stroke="#315be1" stroke-width="2"/>
+<path d="M151 150h81" stroke="#315be1" stroke-width="2"/>
+<rect x="144" y="192" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M151 202h90" stroke="#315be1" stroke-width="2"/>
+<path d="M151 212h73" stroke="#315be1" stroke-width="2"/>
+<path d="M151 222h77" stroke="#315be1" stroke-width="2"/>
+<path d="M151 232h90" stroke="#315be1" stroke-width="2"/>
+<rect x="144" y="274" width="115" height="51" fill="#3463ec" fill-opacity=".12" stroke="#335be7"/>
+<path d="M151 284h71" stroke="#315be1" stroke-width="2"/>
+<path d="M151 294h87" stroke="#315be1" stroke-width="2"/>
+<path d="M151 304h97" stroke="#315be1" stroke-width="2"/>
+<path d="M151 314h73" stroke="#315be1" stroke-width="2"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 52)"><use href="#rect" fill="#e1ebff" fill-opacity="1" stroke="#567eda" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 46)"><use href="#rect" fill="#e1ebff" fill-opacity="1" stroke="#567eda" stroke-width="1.25"/>
+</g>
+<g transform="matrix(.92 .48 -.78 .406 312 40)"><use href="#rect" fill="url(#paper)" fill-opacity="1" stroke="#2c51bf" stroke-width="1.25"/>
+<path d="M22 25H55V33H22Z M22 52H200V62H22Z M22 70H148V80H22Z" fill="#142d72"/>
+<path d="M222 30H257M22 96H258M22 308H258" stroke="#4261ae"/>
+<path d="M22 110H129V184H22Z" fill="#c6d9fc"/>
+<path d="M25 179v-23" stroke="#254bce" stroke-width="3.5"/>
+<path d="M31 179v-32" stroke="#254bce" stroke-width="3.5"/>
+<path d="M37 179v-39" stroke="#254bce" stroke-width="3.5"/>
+<path d="M43 179v-41" stroke="#254bce" stroke-width="3.5"/>
+<path d="M49 179v-37" stroke="#254bce" stroke-width="3.5"/>
+<path d="M55 179v-31" stroke="#254bce" stroke-width="3.5"/>
+<path d="M61 179v-26" stroke="#254bce" stroke-width="3.5"/>
+<path d="M67 179v-24" stroke="#254bce" stroke-width="3.5"/>
+<path d="M73 179v-27" stroke="#254bce" stroke-width="3.5"/>
+<path d="M79 179v-35" stroke="#254bce" stroke-width="3.5"/>
+<path d="M85 179v-45" stroke="#254bce" stroke-width="3.5"/>
+<path d="M91 179v-54" stroke="#254bce" stroke-width="3.5"/>
+<path d="M97 179v-59" stroke="#254bce" stroke-width="3.5"/>
+<path d="M103 179v-59" stroke="#254bce" stroke-width="3.5"/>
+<path d="M109 179v-55" stroke="#254bce" stroke-width="3.5"/>
+<path d="M115 179v-48" stroke="#254bce" stroke-width="3.5"/>
+<path d="M121 179v-44" stroke="#254bce" stroke-width="3.5"/>
+<path d="M22 201h102" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 210h94" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<rect x="21" y="215" width="110" height="9" fill="#7eaafa"/>
+<path d="M22 219h98" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<rect x="21" y="224" width="110" height="9" fill="#7eaafa"/>
+<path d="M22 228h95" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 237h104" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 246h76" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 264h103" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 273h96" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 282h99" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 291h99" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 300h92" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 111h108" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 120h102" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<rect x="148" y="125" width="110" height="9" fill="#7eaafa"/>
+<path d="M149 129h97" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<rect x="148" y="134" width="110" height="9" fill="#7eaafa"/>
+<path d="M149 138h105" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 147h98" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 156h101" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 165h102" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 174h94" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 183h64" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 201h96" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 210h103" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 219h104" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 228h103" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 237h104" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 246h91" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 264h99" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<rect x="148" y="269" width="110" height="9" fill="#7eaafa"/>
+<path d="M149 273h98" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 282h99" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 291h107" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M149 300h85" stroke="#294575" stroke-width="2.2" opacity=".79"/>
+<path d="M22 322h26M240 322h17" stroke="#2c4ac3" stroke-width="3"/>
+</g>
+<path d="M48 177V359M570 174V358M306 312V494" fill="none" stroke="#244bca" stroke-dasharray="3 4"/>
+<g fill="#244bca"><circle cx="48" cy="177" r="3"/><circle cx="570" cy="174" r="3"/><circle cx="306" cy="312" r="3"/></g></svg>
+<figcaption>Fig. 01 &nbsp; / &nbsp; Document &nbsp; · &nbsp; Passages &nbsp; · &nbsp; Index</figcaption></figure>
 </div>
-<div class="panel" id="pipeline" hidden>
-<div class="num">02 / Animated walkthrough</div>
-<h3>From a scan to a cited answer</h3>
-<p>Who approved the Harbor project? Trace one fictional memo through six stages. Play the sequence or select any stage.</p>
-<div class="rail" id="rail"><span class="progress" id="progress"></span></div>
-<div class="split"><div class="gridpaper sample" id="sample"></div><div><div id="steptext" aria-live="polite"></div>
-<div class="actions"><button id="play" class="button">Play sequence</button><button id="prev" class="chip">Back</button><button id="next" class="chip">Next</button></div></div></div>
-<div class="note between"><span class="fine">Simulated stages · Illustrative vectors and model output</span><a href="#retrieval">Search the case files ↓</a></div>
-</div>
-<div class="panel" id="retrieval" hidden>
-<div class="num">03 / RAG playground</div><h3>Which passage supports the answer?</h3>
-<p>Ask about the fictional Harbor project. Your browser ranks six passages and quotes the strongest match. This demo uses local text matching and a small synonym list, with no live language model.</p>
-<form class="query" id="ask"><input id="question" aria-label="Question about the Harbor project" maxlength="220" required value="Who approved the Harbor project?"><button class="button">Search</button></form>
-<div class="examples" id="examples"><button class="chip">Who approved it?</button><button class="chip">What was the budget?</button><button class="chip">Why was delivery delayed?</button><button class="chip">When is the review?</button></div>
-<div class="split results"><div class="answer" id="answer" aria-live="polite"></div><div><div class="between"><div class="num">Ranked passages</div><label class="fine"><input type="checkbox" style="width:auto" id="syn" checked> Include synonyms</label></div><div id="matches"></div></div></div>
-<div class="note fine">The score counts distinct matching query terms. Common words and the project name are ignored. Switch synonyms off to see what happens when “approved” and “signed off” no longer match. <button id="showall" class="cite">View all six passages</button></div>
-</div>
-<div class="panel" id="memory" hidden>
-<div class="num">04 / Inference calculator</div><h3>Will the model fit?</h3>
-<p>Estimate GPU memory for inference on one device. Try doubling context length or running more conversations in parallel.</p>
-<div class="split" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
-<form id="inputs" class="fields">
-<label>Parameters (billions)<input type="number" id="params" value="8" min=".01" max="2000" step="any" required></label>
-<label>Weight precision<select id="bits"><option value="16">16-bit</option><option value="8">8-bit</option><option value="4" selected>4-bit</option></select></label>
-<label>Tokens per sequence<input type="number" id="tokens" min="1" max="4194304" value="8192" required></label>
-<label>Parallel sequences<input type="number" id="batch" min="1" max="2048" value="4" required></label>
-<label>Layers<input type="number" id="layers" min="1" max="512" value="32" required></label>
-<label>KV heads<input type="number" id="heads" min="1" max="512" value="8" required></label>
-<label>Head dimension<input type="number" id="dim" min="1" max="4096" value="128" required></label>
-<label>KV cache precision<select id="kv"><option value="16">16-bit</option><option value="8">8-bit</option></select></label>
-<label>Extra memory (GiB)<input type="number" id="extra" value="2" min="0" max="4096" step="any" required></label>
-<label>Available GPU (GiB)<input type="number" id="gpu" value="24" min=".1" max="4096" step="any" required></label>
-<button type="reset" class="chip">Reset example</button></form>
-<div class="meterbox" id="meter" aria-live="polite"></div></div>
-<div class="note fine">Illustrative dense transformer with full attention. Weight bytes = parameter count × bits per weight ÷ 8. KV cache = 2 × layers × KV heads × head dimension × tokens × sequences × bytes per cache value. Both are divided by 2³⁰ for GiB. Set extra memory for runtime buffers, quantisation metadata and other overhead. Actual usage varies by engine. Changing parameter count leaves the other architecture inputs unchanged.</div>
-</div>
+<article id="engineering">
+<div class="dark"><div class="wrap">
+<div class="row cap"><span>Selected engineering</span><span>Case study &nbsp; / &nbsp; 01</span></div>
+<h2>Building a sovereign AI platform<br class="wide"> for regulated environments</h2>
+<p class="intro">I helped build Vera so reviewers could search multilingual case files and check AI-generated answers against original documents, all within an internal network.</p>
+<div class="scope"><div><b>My contribution</b>Document processing, retrieval and local inference</div><div><b>Operating constraint</b>Offline deployment</div><div><b>Disclosure</b>Generalised design · Fictional records</div></div>
+<div id="vera">
+<div class="row demotop"><h3>Vera <i>/</i> Product walkthrough</h3><span class="cap">00:39 &nbsp; · &nbsp; Captioned</span></div>
+<p class="hint">A reviewer finds two delivery deadlines in one case file. Watch how they check which one applies. This silent reconstruction uses fictional records and a scripted answer.</p>
+<video id="film" controls playsinline preload="metadata" poster="vera-preview.png" width="1440" height="900" aria-label="Vera document review demonstration with on-screen captions" src="vera-demo.mp4"><a href="vera-demo.mp4">View the demonstration</a></video>
+<details class="transcript"><summary>Read the video transcript</summary>
+<p><b>00:00</b> The reviewer opens the Harbor library case in Vera’s analytics dashboard and searches its ten documents for “calendar days”.</p>
+<p><b>00:10</b> Two results appear. The original agreement specifies 30 calendar days. An amendment specifies 45. The reviewer opens the amendment and checks when the change takes effect.</p>
+<p><b>00:20</b> The reviewer asks “What changed in the delivery terms?” Vera answers that orders placed from 1 April have a 45-day delivery window, up from 30 days. Both periods start at order confirmation.</p>
+<p><b>00:33</b> The reviewer follows the first citation to page three of the amendment. The highlighted clause confirms both the effective date and the new deadline.</p></details></div><div class="diagram" id="pipeline"><h3>How the evidence travels</h3>
+<p class="hint">The two search paths share a source record. Only the question-answering path calls the language model.</p>
+<figure id="schematic"><div class="lane"><div class="axis">Indexing</div><span class="station">Case files</span><span class="station">Text or OCR</span><span class="station">Source passages</span><span class="station">Search indexes</span></div><div class="lane"><div class="axis">Keyword lookup</div><span class="station">Exact terms</span><span class="station">Text index</span><span class="station">Matched excerpts</span><span class="station">Source page</span></div><div class="lane"><div class="axis">Question answering</div><span class="station">Question vector</span><span class="station">Vector index</span><span class="station">Reranked passages¹</span><span class="station">Cited answer</span></div></figure><div class="bottom">¹ Reranking is optional. Every retrieved passage retains a reference to its source.</div></div></div></div>
+<div class="wrap reading">
+<aside><div class="cap">Case study</div><a href="#capture">01 &nbsp; Document capture</a><a href="#search">02 &nbsp; Search and evidence</a><a href="#capacity">03 &nbsp; Inference capacity</a><a href="#operations">04 &nbsp; Deployment</a></aside>
+<div class="prose">
+<section id="capture"><div class="cap">01 &nbsp; / &nbsp; Document capture</div>
+<h3>Keep the meaning of a page intact</h3>
+<p>A contract can start as a digital PDF and end with a scanned amendment. Extracting only the embedded text loses the amendment. Running optical character recognition on every page can duplicate a paragraph that already has a text layer.</p>
+<p>I worked on a pipeline that makes that choice page by page. It keeps readable text, uses OCR where needed and carries the source reference into each passage. A separate layout parser handles tables, formulas and reading order.</p>
+<figure class="evidence"><figcaption class="row"><span>Supply agreement &nbsp; / &nbsp; Amendment 02</span><span>Page 03</span></figcaption><div class="paper"><div class="seal">§ 4.2</div><div><strong>Delivery terms</strong><p>For orders placed from 1 April, the supplier shall deliver within <mark>45 calendar days</mark> of confirmation. All other terms remain unchanged.</p></div></div><figcaption>Illustrative source excerpt &nbsp; · &nbsp; Record VA-204</figcaption></figure>
+<p>Here, a chunk containing only “45 calendar days” would be dangerously incomplete. The date and the event that starts the clock belong in the same passage. That boundary matters more than hitting a precise token count.</p>
 </section>
-<section id="work"><h2>Selected work</h2><div>
-<h3 style="font-size:clamp(32px,3.8vw,52px);line-height:1.08;max-width:24ch">Enterprise AI &amp; Document Intelligence Platform</h3>
-<p style="max-width:62ch;margin:20px 0 8px">I helped build a platform for teams reviewing sensitive case files. Reviewers can look up an exact reference, ask a question in their own words and check the supporting passages without sending documents outside the organisation.</p>
-<details open><summary><span class="num">01</span>Semantic search &amp; retrieval-augmented generation</summary>
-<p>“Who approved the change?” might lead to a passage that says “signed off”. The chat service uses vector search to find passages with similar meaning, optionally reranks them and passes them to a local language model. The answer includes citations so reviewers can check the original wording and ask follow-up questions.</p>
-<p class="tech">OpenSearch · Embeddings · Reranking · RAG</p></details>
-<details><summary><span class="num">02</span>Keyword search across case files</summary>
-<p>When a reviewer already knows a reference number, a separate keyword search looks through documents and email attachments. It groups matches by case and highlights the surrounding text. This search works independently of the language model.</p>
-<p class="tech">OpenSearch · Full-text indexing · Search filters</p></details>
-<details><summary><span class="num">03</span>Multilingual document processing</summary>
-<p>A single PDF can contain digital text, scanned pages and tables. The indexing pipeline keeps readable text and applies optical character recognition where needed. A separate layout parser identifies regions and reading order so it can extract tables and formulas with their page references.</p>
-<p class="tech">Apache Tika · Tesseract · PP-DocLayoutV3 · GLM-OCR</p></details>
-<details><summary><span class="num">04</span>Transcription &amp; translation</summary>
-<p>Two independent tools support review across formats and languages. One turns recorded interviews into transcripts. The other translates batches of documents into English and keeps each translation alongside the original for comparison.</p>
-<p class="tech">Speech recognition · Machine translation</p></details>
-<details><summary><span class="num">05</span>Local inference &amp; offline deployment</summary>
-<p>The platform runs on an internal network. We package model files and container images in advance so the services can start without internet access. Scheduled jobs process new documents and can resume unfinished work without repeating completed steps.</p>
-<p class="tech">vLLM · GPU inference · Containers · Batch automation</p></details>
-<details><summary><span class="num">06</span>Monitoring &amp; tracing</summary>
-<p>When an answer looks wrong, the first question is whether the system found the right passage. Traces help separate retrieval problems from issues with the generated answer. Dashboards track search and transcription service health separately.</p>
-<p class="tech">Phoenix · Grafana · Distributed tracing</p></details>
-</div></section>
-<section id="journal"><h2>Engineering journal</h2><div>
+<section id="search"><div class="cap">02 &nbsp; / &nbsp; Search and evidence</div><h3>Two ways into the same record</h3>
+<p>Someone who knows the clause number can go straight to it with keyword search. Someone asking “How long do we have to ship?” needs a path from everyday language to contractual wording. The platform handles these requests separately.</p>
+<p>In the question-answering path, vector retrieval finds candidate passages. An optional reranker compares each passage with the question before a local model drafts an answer with citations.</p>
+<div class="comparison"><div class="cap">Evidence &nbsp; / &nbsp; VA-204</div><div><b>30 days</b><span>Original agreement · p. 8<br>From order confirmation</span></div><div><b>45 days</b><span>Amendment 02 · p. 3<br>Orders placed from 1 April</span></div></div>
+<p>Both passages contain the right words. Only one includes the date that changes the answer. Showing both citations gives reviewers a way to resolve the conflict without taking the summary on trust.</p></section>
+<section id="capacity"><div class="cap">03 &nbsp; / &nbsp; Inference capacity</div><h3>Size the system for concurrent reviews</h3>
+<p>Once a model runs locally, the next question is how much evidence several reviewers can read at once. They share the model weights, but each active conversation needs memory for its own context.</p>
+<figure class="exhibit" id="sizing"><figcaption>Inference memory &nbsp; / &nbsp; Worked example</figcaption><h4>What changes when more people ask questions?</h4>
+<div class="keys"><span><i class="square k0"></i>Weights</span><span><i class="square k1"></i>KV cache</span><span><i class="square k2"></i>Overhead</span></div><div class="row"><span>1 active sequence</span><b>6.73 GiB</b></div><div class="meter" aria-hidden="true"><div class="k0" style="width:23.31%"></div><div class="k1" style="width:6.25%"></div><div class="k2" style="width:12.5%"></div></div><div class="row"><span>4 active sequences</span><b>9.73 GiB</b></div><div class="meter" aria-hidden="true"><div class="k0" style="width:23.31%"></div><div class="k1" style="width:25.0%"></div><div class="k2" style="width:12.5%"></div></div><div class="row"><span>8 active sequences</span><b>13.73 GiB</b></div><div class="meter" aria-hidden="true"><div class="k0" style="width:23.31%"></div><div class="k1" style="width:50.0%"></div><div class="k2" style="width:12.5%"></div></div><small>Illustrative 8B model · 4-bit weights · 8,192 tokens per sequence · 16-bit KV cache · 2 GiB assumed overhead. The bars share a 16 GiB scale. These are estimates, not measured production results.</small></figure><p>In this example, moving from four to eight conversations adds 4 GiB of cache. Cutting the weight precision does nothing to shrink that cache. I’d test long prompts under load before committing to a concurrency limit.</p></section>
+<section id="operations"><div class="cap">04 &nbsp; / &nbsp; Deployment</div><h3>Make the offline release repeatable</h3>
+<p>An offline deployment starts on a connected build machine. We prepare model files, pinned dependencies and container images ahead of time. The useful acceptance test is a cold start with no external network and no previously cached model files.</p>
+<p>I also want to know where a bad answer first went wrong. A trace can show whether the correct page reached the model. If the page was missing, I work backwards through ranking, extraction and ingestion. If it was present, I examine the prompt and the answer against the cited text.</p>
+<p>Scheduled jobs can resume interrupted work. Batch translation and interview transcription run independently, so a reviewer can still search existing records while those jobs are processing.</p>
+<dl><dt>Extraction</dt><dd>Apache Tika, Tesseract, PP-DocLayoutV3, GLM-OCR</dd><dt>Retrieval &amp; serving</dt><dd>OpenSearch, vector embeddings, reranking, vLLM</dd><dt>Observability</dt><dd>Phoenix, Grafana</dd></dl></section>
+</div></div></article>
+<section id="writing"><div class="wrap"><div class="cap">Research &amp; Writing</div><h2>Engineering notes</h2>
+<div class="notes">
 <details class="story" id="note-search"><summary><span><span class="num">01 / Retrieval</span>When an exact match beats a clever one</span></summary>
 <p>Imagine looking for two invoices, HB-107 and HB-170. They name the same supplier and describe the same work. A vector search can put both near the top because their meanings are almost identical. For the person checking a payment, those two digits make all the difference.</p>
 <p>I start by asking what the reviewer already knows. For a known identifier I keep the original string and offer an exact field lookup. For a question like “What held up the shipment?” I want passages that mention a delayed delivery even if they never use the word “shipment”.</p>
 <p>I test these paths separately. For the invoice, the first result must contain the right identifier. For the delay, I check whether the passage explaining the cause appears in the first few results. A single average score can hide a failure in either task.</p>
-<p><a href="#retrieval">Try the vocabulary mismatch in the playground</a></p></details>
+<p><a href="#search">See the two retrieval paths</a></p></details>
 <details class="story" id="note-citations"><summary><span><span class="num">02 / Document AI</span>A citation is only as good as the page behind it</span></summary>
 <p>A table cell says “45”. The heading says “days”, and the row says “payment terms”. Split those three pieces apart and a model can quote the right number while answering the wrong question.</p>
 <p>For tables, I prefer a searchable representation that repeats column headings alongside each row. I keep an untouched copy of the extraction with the document version, page and region. That gives search enough context and lets the reader inspect the original.</p>
@@ -120,119 +568,41 @@
 <p><a href="#pipeline">Follow a source reference through the pipeline</a></p></details>
 <details class="story" id="note-memory"><summary><span><span class="num">03 / Local inference</span>The model fits. Then a second user arrives.</span></summary>
 <p>Loading the weights is only the first memory test. While a language model generates text, it stores keys and values from earlier tokens so it can reuse them. With full attention, this cache grows with the number of active tokens.</p>
-<p>Take the calculator’s example. At 32 layers, eight key/value heads, 128 values per head and 16-bit cache precision, each token needs 128 KiB. One 8,192-token conversation needs 1 GiB of cache. Four independent conversations need 4 GiB, even though they share the model weights.</p>
+<p>Take the case study’s example. At 32 layers, eight key/value heads, 128 values per head and 16-bit cache precision, each token needs 128 KiB. One 8,192-token conversation needs 1 GiB of cache. Four independent conversations need 4 GiB, even though they share the model weights.</p>
 <p>Before choosing a context limit I test a long prompt with several users active, then measure peak memory and time to first token. I leave room for runtime buffers and repeat the test after changing the inference engine.</p>
-<p><a href="#memory">Change the number of parallel conversations</a></p></details>
-</div></section>
-<section id="experience"><h2>Experience</h2><div>
+<p><a href="#sizing">Compare memory estimates</a></p></details>
+</div></div></section>
+<div class="wrap">
+<section id="experience" class="cv"><div><div class="cap">Experience</div><h2>Career</h2></div><div>
 <article><div><h3>PwC Luxembourg</h3><p>Senior Associate, Data Analytics &amp; AI · Luxembourg</p></div><time>2023 – Present</time></article>
 <article><div><h3>Tata Consultancy Services</h3><p>Systems Engineer · India</p></div><time>2022 – 2023</time></article>
 <article><div><h3>Huawei</h3><p>Research Associate Intern · France</p></div><time>2022</time></article>
 <article><div><h3>Tata Consultancy Services</h3><p>Assistant Systems Engineer · India</p></div><time>2018 – 2020</time></article>
 </div></section>
-<section><h2>Education</h2><div>
+<section id="about" class="cv"><div><div class="cap">About</div><h2>Background</h2></div><div><p>I’m Nairit Bandyopadhyay, an AI engineer based in Luxembourg. I started in India working on forecasting and signature verification, then moved to France to study artificial intelligence and work on computer vision.</p><p>My work in Luxembourg brings those interests together. I want reviewers to be able to check what a model has read, even when the evidence is buried in a scanned table or written in another language.</p>
 <article><div><h3>Grenoble INP – Ensimag</h3><p>MSc in Computer Science, Artificial Intelligence · France</p></div><time>2020 – 2022</time></article>
 <article><div><h3>Academy of Technology</h3><p>BTech in Computer Science and Engineering · India</p></div><time>2014 – 2018</time></article>
 </div></section>
-</main>
-<footer id="contact"><span>Nairit Bandyopadhyay</span><a href="https://www.linkedin.com/in/nairitbandy/">Connect on LinkedIn <svg aria-hidden="true" width=".85em" height=".85em" viewBox="0 0 16 16" style="transform:rotate(0deg)"><path d="M2 14L14 2M3 2H14V13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></footer>
-<script>
-const c=document.querySelector('canvas').getContext('2d');
-c.scale(2.5,2.5);c.strokeStyle='#cf4424';c.lineWidth=1.05;
-for(let i=0;i<106;i++){
- const y=i/105;
- c.beginPath();
- for(let j=0;j<=480;j++){
- const x=j/480, g=(u,v,a,b)=>Math.exp(-(((x-u)/a)**2+((y-v)/b)**2));
- const z=224*g(.59,.34,.175,.28)+128*g(.79,.62,.16,.22)+94*g(.31,.59,.19,.28)+42*g(.53,.86,.14,.15);
- c.lineTo(22+x*467+y*85,241+202*y-74*x-z+8*Math.sin(x*11+y*5));
- }
- c.fillStyle='#f8f6ef';c.stroke();c.lineTo(489+y*85,465);c.lineTo(22+y*85,465);c.fill();
-}
-</script>
-<script>
-(()=>{
-const $=id=>document.getElementById(id);
-const views=['architecture','pipeline','retrieval','memory'];
-const nodes=[
-['Ingestion','1 / 1','Collect the files','A connector gathers reports and email attachments. It records a stable source ID and a file fingerprint so a retry can recognise the same version.','Two attachments can share a filename. Preserve both source references even if the contents match.'],
-['Extraction','1 / 2','Read each page','The extractor keeps native text where it is readable and runs OCR on scanned pages. It keeps page boundaries alongside the text.','A mixed PDF can contain the same line twice. Check for overlap between embedded text and OCR output.'],
-['Search index','1 / 3','Store text and meaning','The indexing path stores searchable words. A second job groups text into passages and embeds them, keeping links back to the original page.','If the source changes, stale vectors can point to the wrong passage. Track the document version with each result.'],
-['Keyword search','2 / 2','Find a known reference','This path matches words and identifiers and returns highlighted excerpts. A reviewer looking up HB-107 can go straight to the matching record.','Punctuation matters in a reference. Test exact identifiers separately from ordinary text queries.'],
-['Vector search','3 / 3','Find related passages','The question becomes a vector. The search service retrieves passages with similar meaning, even when the wording differs.','A nearest neighbour always exists in a populated index. It may still be irrelevant to the question.'],
-['Reranking','3 / 2','Compare the candidates','An optional reranker looks at the question and each candidate together, then reorders the shortlist.','Reranking cannot recover a passage that never made the shortlist. Check initial retrieval first.'],
-['Local model','3 / 1','Answer with sources','The model receives the question and selected passages. Source labels give the reader a way to check the answer against the original.','A valid citation can still point to weak evidence. Check whether the quoted passage actually supports the claim.']
-];
-function pick(i){
- const n=nodes[i];
- document.querySelectorAll('.node').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
- $('component').innerHTML='<div class="num">Component 0'+(i+1)+' / 07</div><h4>'+n[2]+'</h4><p>'+n[3]+'</p><div class="note"><div class="num">What I check</div><p style="margin-top:7px">'+n[4]+'</p></div>'
-}
-nodes.forEach(([name,pos],i)=>{const b=document.createElement('button');b.className='node';b.style.gridArea=pos;b.innerHTML='<small>0'+(i+1)+'</small>'+name;b.onclick=()=>pick(i);$('nodes').append(b)});pick(2);
-const docs=[
-['Approval memo','p. 2','Mira Sen signed off on the Harbor project on 14 May.'],
-['Finance note','p. 1','The Harbor spending limit is €48,000, including installation.'],
-['Logistics email','p. 1','Delivery was delayed by two weeks because the supplier needed a replacement part.'],
-['Meeting minutes','p. 3','The next project review is scheduled for 18 June.'],
-['Purchase order','p. 1','Order HB-107 covers twelve reading stations and two spare units.'],
-['Site plan','p. 4','The installation site is the east wing of the Harbor library.']
-];
-const stages=[
-['Ingest','Register the memo','A fictional approval memo arrives as a two-page scan. Its identifier stays with every passage created from it.','HB-107 / Incoming file','Harbor · Approval memo<br>2 scanned pages<br>Received 15 May'],
-['Read','Recover the text','Optical character recognition converts the scan into text. Page numbers stay attached so the result can be checked.','OCR / Page 2','<span style="color:#737466">Decision recorded.</span><br>'+docs[0][2]+'<br><span style="color:#737466">Filed for review.</span>'],
-['Split','Keep a complete thought','The passage keeps the person, decision and date together. Splitting after the name would make the evidence harder to interpret.','Passage 02 / Page 2','<mark>'+docs[0][2]+'</mark>'],
-['Embed','Represent the passage','A model encodes the passage as a vector. The bars illustrate a few dimensions. The text and source reference are stored alongside it.','Vector / Illustration','<div aria-hidden="true">'+[9,22,44,19,32,28,12,56,31,14,24,41,12,32,6,40,18,8,56,32,16,10,24,12].map(h=>'<i style="height:'+h+'px"></i>').join('')+'</div>Memo · Page 2 · Passage 02'],
-['Retrieve','Match a paraphrase','The question uses “approved”. The memo says “signed off”. A semantic retriever can bring the two together. A reranker can then compare the strongest candidates.','Top passage / Page 2','Who approved Harbor?<br><br>Mira Sen <mark>signed off</mark> on the Harbor project on 14 May.'],
-['Answer','Show the supporting evidence','The model uses the selected passage to answer. A reviewer can return to page two and verify the decision.','Illustrative answer','Mira Sen approved the Harbor project on 14 May. <mark>[1]</mark><br><br>[1] Approval memo · p. 2']
-];
-let step=0,timer=null;
-function pause(){clearInterval(timer);timer=null;$('play').textContent=step===5?'Replay':'Play sequence'}
-function go(i){
- step=i;const s=stages[i];
- $('sample').innerHTML='<div class="sheet"><span class="num">'+s[3]+'</span>'+s[4]+'</div>';
- $('steptext').innerHTML='<div class="num">Step 0'+(i+1)+' / 06</div><h4>'+s[1]+'</h4><p>'+s[2]+'</p>';
- $('progress').style.width=i*100/6+'%';
- document.querySelectorAll('.stage').forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('done',j<i)});
- $('prev').disabled=!i;$('next').disabled=i===5;if(i===5||!timer)pause()
-}
-stages.forEach(([name],i)=>{let b=document.createElement('button');b.className='stage';b.innerHTML='<b>0'+(i+1)+'</b>'+name;b.onclick=()=>{pause();go(i)};$('rail').append(b)});go(0);
-$('prev').onclick=()=>{pause();go(step-1)};$('next').onclick=()=>{pause();go(step+1)};
-$('play').onclick=()=>{if(timer)return pause();if(step===5)go(0);$('play').textContent='Pause';timer=setInterval(()=>go(step+1),3900)};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-const groups=['signed approved approval authorised authorized sign approve authorised approver','spending budget cost price funding expenditure amount','delivery shipping shipment','delayed delay late postponed','review meeting check','scheduled planned','installation install installed','site location located where','units stations equipment','memo decision','order purchase','supplier vendor','twelve 12','two 2','part component'];
-const synonyms=new Map();groups.forEach(g=>g.split(' ').forEach(x=>synonyms.set(x,g.split(' ')[0])));
-const stop=new Set('a an the in is are was were what how why who when which did do does can for of and from by at on off be it has had to this about tell me much many harbor project please next my i us you will that'.split(' '));
-function words(s){return [...new Set((s.toLowerCase().replace(/(\d),(?=\d)/g,'$1').match(/[a-z0-9]+(?:-[a-z0-9]+)*/g)||[]).filter(w=>!stop.has(w)).map(w=>$('syn').checked?(synonyms.get(w)||w):w))]}
-let all=false;
-function search(){
- const q=words($('question').value);
- const rows=docs.map(([title,page,body],id)=>{let tokens=words(title+' '+body);return{title,page,body,id,score:q.filter(x=>tokens.includes(x)).length}}).sort((a,b)=>b.score-a.score);
- let top=rows[0],ok=top.score>0&&top.score>=q.length/2;
- $('answer').innerHTML='<div class="num">Extractive answer</div>'+(ok?'<p>“'+top.body+'”</p><button class="cite">[1] '+top.title+' · '+top.page+'</button>':'<p>There’s too little matching evidence.</p><span class="fine">Try a more specific term or choose a sample question.</span>');
- if(ok)$('answer').querySelector('button').onclick=()=>$('source'+top.id).focus();
- $('matches').innerHTML=rows.slice(0,all?6:3).map((r,i)=>'<div class="rank" tabindex="-1" id="source'+r.id+'"><div class="between"><b>['+(i+1)+'] '+r.title+' · '+r.page+'</b><span class="num">'+r.score+' / '+q.length+' terms</span></div><p>'+r.body.replace(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*/g,s=>q.includes(words(s)[0])?'<mark>'+s+'</mark>':s)+'</p></div>').join('');
- $('showall').textContent=all?'Show top three':'View all six passages'
-}
-$('ask').onsubmit=e=>{e.preventDefault();search()};$('syn').onchange=search;
-$('examples').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('question').value=b.textContent;search()});
-$('showall').onclick=e=>{e.preventDefault();all=!all;search()};search();
-function estimate(){
- const val=k=>Number($(k).value);
- if(!$('inputs').checkValidity()){$('meter').textContent='Enter valid values in every field to calculate memory.';return}
- const w=val('params')*1e9*val('bits')/8/2**30,k=2*val('layers')*val('heads')*val('dim')*val('tokens')*val('batch')*val('kv')/8/2**30,x=val('extra'),cap=val('gpu'),total=w+k+x,v=[w,k,x];
- $('meter').innerHTML='<div class="num">Estimated total</div><div class="big">'+total.toFixed(2)+' GiB</div><div class="bar">'+v.map(z=>'<span style="width:'+100*z/Math.max(cap,total)+'%"></span>').join('')+'</div>'+['Weights','KV cache','Extra memory'].map((l,i)=>'<div class="between"><span><i class="key sw'+(i+1)+'"></i>'+l+'</span><strong>'+v[i].toFixed(2)+' GiB</strong></div>').join('')+'<p class="note" style="color:'+(total>cap?'var(--red)':'#235c52')+'">'+Math.abs(total-cap).toFixed(2)+' GiB '+(total>cap?'over':'remaining within')+' the '+cap+' GiB budget.</p>'
-}
-$('inputs').oninput=estimate;$('inputs').onreset=()=>setTimeout(estimate,0);$('inputs').onsubmit=e=>e.preventDefault();estimate();
+<footer id="contact" class="row"><a class="brand" href="#home">Nairit Bandyopadhyay</a><a class="linkedin" href="https://www.linkedin.com/in/nairitbandy/">Connect on LinkedIn <svg aria-hidden="true" class="arr"><use href="#arrow"/></svg></a></footer>
+</div></main>
+<script>const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
+function openNav(state){menu.classList.toggle('visible',state);toggle.setAttribute('aria-expanded',state);toggle.textContent=state?'Close':'Menu'}
+toggle.onclick=()=>openNav(!menu.classList.contains('visible'));
+menu.onclick=()=>openNav(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
+const film=document.querySelector('video');
+document.querySelector('.hero .primary').addEventListener('click',()=>{if(film.ended)film.currentTime=0;film.play().catch(()=>{});if(film.offsetHeight+175>innerHeight)setTimeout(()=>film.scrollIntoView({block:'center'}),60)});
+const mapped={lab:'vera',architecture:'pipeline',retrieval:'search',memory:'sizing',journal:'writing',work:'engineering'};
 function route(){
- const id=location.hash.slice(1),selected=views.includes(id)?id:'architecture';
- if(id && id!=='lab' && !views.includes(id)){pause();if(id.startsWith('note-')&&$(id))$(id).open=true;return}
- pause();views.forEach((v,i)=>{$(v).hidden=v!==selected;const a=document.querySelectorAll('.modes a')[i];if(v===selected)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(views.includes(id)||id==='lab')$('lab').scrollIntoView({behavior:'instant'});
- 
+ const id=location.hash.slice(1);
+ if(Object.hasOwn(mapped,id))document.getElementById(mapped[id]).scrollIntoView();
+ const note=document.getElementById(id);if(note?.classList.contains('story'))note.open=true;
 }
-document.querySelectorAll('.modes a,.story a,.panel .note a:not(#showall)').forEach(a=>a.onclick=e=>{e.preventDefault();if(location.hash!==a.hash)history.pushState(null,'',a.hash);route()});
-window.addEventListener('hashchange',route);route();window.addEventListener('load',()=>{if(views.includes(location.hash.slice(1)))$('lab').scrollIntoView({behavior:'instant'})})
-})();
-</script>
-</html>
-
+window.addEventListener('hashchange',route);route();
+const anchors=[...document.querySelectorAll('aside a')];
+function highlight(){
+ const active=anchors.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=innerHeight*.38).pop()||anchors[0];
+ anchors.forEach(a=>a.classList.toggle('active',a===active))
+}
+addEventListener('scroll',highlight,{passive:true});highlight()
+</script></body></html>
