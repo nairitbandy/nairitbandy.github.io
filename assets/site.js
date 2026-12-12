@@ -125,10 +125,27 @@ window.addEventListener('pageshow',()=>{
 })();
 const menu=document.querySelector('nav'),toggle=document.querySelector('#toggle');
 function openNav(state){menu.classList.toggle('visible',state);toggle.setAttribute('aria-expanded',state);toggle.textContent=tr(state?'Close':'Menu')}
-toggle.onclick=()=>openNav(!menu.classList.contains('visible'));
-menu.onclick=()=>openNav(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
+toggle.onclick=()=>{
+ const show=!menu.classList.contains('visible');
+ openNav(show);
+ if(show)menu.querySelector('a').focus()
+};
+menu.addEventListener('focusout',e=>{if(!menu.contains(e.relatedTarget)&&e.relatedTarget!==toggle)openNav(false)});
+
+menu.onclick=e=>{
+ openNav(false);
+ const dest=document.getElementById(e.target.hash?.slice(1));
+ if(dest){dest.tabIndex=-1;dest.focus({preventScroll:true})}
+};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('visible')){openNav(false);toggle.focus()}});
 const film=document.getElementById('film');
+const showPoster=()=>{if(!film.poster&&film.paused&&film.dataset.poster)film.poster=film.dataset.poster};
+if('IntersectionObserver' in window){
+ const loader=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){loader.disconnect();showPoster()}
+ },{rootMargin:'320px'});
+ loader.observe(film)
+}else showPoster();
 ;(()=>{
 const chapters=[
  ['Home','India','Where I grew up','Hi, I’m Nairit. I grew up in a small town in India.'],
@@ -147,7 +164,7 @@ let w,h,unit,travel,offset,frame=0,last=-1,active=-1;
 const c=ctx;
 const routeTime=[0,0,0,0,0,0,0];let clockTime=0,wall=0,timer=0;
 const art=["/assets/story-1.webp", "/assets/story-2.webp"].map(src=>{
- const im=new Image();im.onload=()=>{last=-1;queue()};im.dataset.src=src;return im
+ const im=new Image();im.decoding="async";im.onload=()=>{last=-1;queue()};im.dataset.src=src;return im
 });
 function loadArt(){for(const im of art)im.src=im.dataset.src}
 if('IntersectionObserver' in window){
@@ -455,7 +472,7 @@ main.addEventListener('click',e=>{
 });
 stage.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;
- e.preventDefault();go(e.key==='Home'?0:e.key==='End'?lastChapter:active+(e.key==='ArrowRight'?1:-1))
+ e.preventDefault();const position=Math.round(lastChapter*clamp((offset-root.getBoundingClientRect().top)/travel));go(e.key==='Home'?0:e.key==='End'?lastChapter:position+(e.key==='ArrowRight'?1:-1))
 });
 let visual,settle,scrolling=false;
 function paint(){
@@ -490,7 +507,7 @@ function paint(){
 }
 function queue(){if(!frame)frame=requestAnimationFrame(paint)}
 function size(){
- const ratio=Math.min(2,devicePixelRatio||1);
+ const ratio=Math.min(2,devicePixelRatio||1,Math.sqrt(1500000/Math.max(1,canvas.clientWidth*canvas.clientHeight)));
  offset=document.querySelector('header').offsetHeight;
  root.style.setProperty('--head',offset+'px');
  travel=Math.round(stage.offsetHeight*.63)*lastChapter;
@@ -613,75 +630,3 @@ function show(){panel.hidden=!snapshot&&location.hash!=='#usage';if(location.has
 show();window.addEventListener('hashchange',show);
 })();
 
-// No Google code or network requests until consent. Keep all identifiers out of event labels.
-;(()=>{
- const id='G-D26NRY1YZ4',key='portfolio.analytics.v1',ttl=90*86400000;
- const byId=id=>document.getElementById(id);
- const panel=byId('consent'),settings=byId('privacy'),deny=byId('decline');
- let enabled=false,loaded=false;
- function choice(){
-  try{
-   const saved=JSON.parse(localStorage.getItem(key));
-   if(saved?.expires>Date.now())return saved.allow;
-  }catch{}
- }
- function tag(){window.dataLayer.push(arguments)}
- function start(){
-  if(loaded)return;
-  loaded=enabled=true;
-  window.dataLayer=window.dataLayer||[];
-  tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_personalization:'denied',ad_user_data:'denied'});
-  tag('js',new Date());
-  tag('config',id,{
-   allow_google_signals:false,allow_ad_personalization_signals:false,
-   cookie_prefix:'nbsite',cookie_domain:'none',cookie_expires:ttl/1000,cookie_update:false,
-   page_location:location.origin+location.pathname,page_referrer:'',language:document.documentElement.lang
-  });
-  const script=document.createElement('script');
-  script.async=true;script.referrerPolicy='no-referrer';
-  script.src='https://www.googletagmanager.com/gtag/js?id='+id;
-  document.head.append(script);
- }
- function stop(){
-  enabled=false;window['ga-disable-'+id]=true;
-  for(const entry of document.cookie.split(';')){
-   const name=entry.trim().split('=')[0];
-   if(name.startsWith('nbsite'))document.cookie=name+'=; Max-Age=0; Path=/; Secure; SameSite=Lax';
-  }
-  if(loaded)location.reload()
- }
- function hide(){panel.hidden=true;if(panel.contains(document.activeElement))settings.focus({preventScroll:true})}
- function save(allow){
-  try{localStorage.setItem(key,JSON.stringify({allow,expires:Date.now()+ttl}))}catch{}
-  hide();
-  if(allow){window['ga-disable-'+id]=false;start()}else stop()
- }
- settings.hidden=false;
- settings.onclick=()=>{panel.hidden=false;deny.focus({preventScroll:true})};
- byId('dismiss').onclick=hide;
- panel.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
- deny.onclick=()=>save(false);byId('allow').onclick=()=>save(true);
- function sync(){
-  const allowed=choice();
-  if(allowed===true){panel.hidden=true;window['ga-disable-'+id]=false;start()}
-  else{if(enabled)stop();panel.hidden=allowed===false||navigator.globalPrivacyControl===true}
- }
- window.addEventListener('storage',e=>{if(!e.key||e.key===key)sync()});
- window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
- sync();
- const seen=new Set();
- function send(name,once=false){
-  if(!enabled||seen.has(name))return;
-  tag('event',name);if(once)seen.add(name)
- }
- document.querySelectorAll('a.linkedin').forEach(el=>el.addEventListener('click',()=>send('linkedin_click')));
- film.addEventListener('playing',()=>send('vera_start',true));
- film.addEventListener('timeupdate',()=>{if(!film.paused&&film.duration>0&&film.currentTime>=film.duration/2)send('vera_halfway',true)});
- film.addEventListener('ended',()=>send('vera_complete',true));
- let began=false;
- window.addEventListener('storyChapter',e=>{
-  if(!enabled)return;
-  if(e.detail===0){began=true;send('story_start',true)}
-  if(began&&e.detail===6)send('story_complete',true)
- });
-})();

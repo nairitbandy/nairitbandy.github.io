@@ -277,3 +277,32 @@ html:not([lang=en]) #experience h2{overflow-wrap:anywhere;hyphens:auto}
 #consent div{display:flex;gap:12px}
 #consent div button{flex:1;border:1px solid #76695f;border-radius:8px;min-height:44px}
 #consent div button:hover{border-color:var(--orange)}
+
+.skip-link{position:fixed;top:-150px;left:15px;z-index:20;background:#141312;padding:12px;color:#ffaf75}
+.skip-link:focus{top:12px}
+#consent strong{display:block}
+#consent a{min-width:24px}
+#content:focus{outline:none}
+#consent a{display:inline-block;min-height:24px}
+#consent{max-height:65svh}
+#toggle,.language select,header .linkedin,.jstage button{min-height:32px}
+.jstage:focus-visible{outline:2px solid #ffb375}
+.footlinks{justify-content:flex-end}
+.watch-link{display:inline-block;text-decoration:underline;text-underline-offset:4px;padding-block:6px;color:#ff9546}
+.sub{max-width:920px;margin:auto;padding:28px 5% 72px}
+.sub .row{flex-wrap:wrap;gap:12px;margin-bottom:44px}
+.sub .row a,.sub .row span{display:inline-block;padding:8px 0}
+.sub .row div{display:flex;gap:16px;flex-wrap:wrap}
+.sub .row [aria-current]{color:var(--orange)}
+.sub h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.05em;line-height:1.12;margin:18px 0 24px;overflow-wrap:anywhere;hyphens:auto}
+.sub h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.03em;margin:34px 0 12px}
+.sub p{max-width:70ch;line-height:1.65;margin:12px 0}
+.sub main a,.sub main button{color:#ff994e;text-decoration:underline;text-underline-offset:4px}
+.sub main a:hover,.sub main button:hover{color:white}
+.sub video{margin:18px 0;max-height:62svh}
+.sub .timed{display:grid;grid-template-columns:52px 1fr;gap:12px}
+.sub .timed button{font:14px var(--mono);align-self:start;min-height:28px}
+.sub footer{margin-top:42px}
+.sub footer .footlinks{justify-content:flex-start}
+@media(max-width:680px){.footlinks{justify-content:flex-start}.sub .row{margin-bottom:20px}.sub .row div{gap:12px}.sub .row a{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
