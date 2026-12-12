@@ -310,13 +310,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
 const film=document.getElementById('film');
 ;(()=>{
 const chapters=[
- ['Home','India','Where I’m from','I’m Nairit. I grew up in a small town in India.'],
- ['Curiosity','India','One more question','I tend to keep thinking about a question long after the conversation has moved on. The question I come back to most is “How does that work?”'],
- ['Building','Academy of Technology · India','A way to find out','Studying engineering gave me something to do with all those questions. I could build a small version of an idea and see where I’d been wrong.'],
- ['Leaving','India to France','Leaving home','After two years in my first job, I went back to being a student. This time, it meant leaving India for France.'],
- ['Grenoble','Grenoble, France','Between mountains','I spent two years in Grenoble, surrounded by the Alps, studying artificial intelligence.'],
- ['A new home','Luxembourg','Finding my feet','In 2023, I packed my bags again. In Luxembourg, I began working more closely with the people who would use the things I built.'],
- ['Today','Luxembourg','Still curious','Today I’m an AI engineer and consultant. I still ask “How does that work?” These days, I’m as curious about how people work as I am about how machines do.']
+ ['Home','India','Where I grew up','Hi, I’m Nairit. I grew up in a small town in India.'],
+ ['Curiosity','India','One more question','As a kid, I always wanted to know how things worked. I was especially curious about computers.'],
+ ['Building','Academy of Technology · India','Learning by doing','I studied computer science and engineering. When I had an idea, I’d build a small version of it to see if it worked.'],
+ ['Leaving','India to France','Leaving home','I worked in India for two years before moving to France for my master’s.'],
+ ['Grenoble','Grenoble, France','Life in the Alps','For the next two years, Grenoble was home. That’s where I studied artificial intelligence.'],
+ ['A new home','Luxembourg','A new home','I moved to Luxembourg in 2023. Here, I started working more closely with the people who use the software I build.'],
+ ['Today','Luxembourg','Still curious','I’m an AI engineer and consultant. I’m still curious about how things work. Now I ask people to show me how they do their jobs so I can see where AI might help.']
 ];
 const root=document.querySelector('#about'),find=s=>root.querySelector(s),stage=find('.jstage'),rail=find('.jrail'),copy=find('.jcopy'),canvas=find('canvas'),ctx=canvas.getContext('2d');
 if(!ctx)return;
