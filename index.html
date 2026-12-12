@@ -288,11 +288,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')openNav(false)});
 const film=document.getElementById('film');
 ;(()=>{
 const chapters=[
- ['Home','Chandernagore, India','Where I’m from','I’m Nairit. I grew up in Chandernagore, a town on the banks of the Hooghly in West Bengal. I went to school at Sri Aurobindo Vidyamandir.'],
- ['Curiosity','West Bengal, India','One more question','I tend to keep thinking about a question long after the conversation has moved on. The question I come back to most is “How does that work?”'],
+ ['Home','India','Where I’m from','I’m Nairit. I grew up in a small town in India.'],
+ ['Curiosity','India','One more question','I tend to keep thinking about a question long after the conversation has moved on. The question I come back to most is “How does that work?”'],
  ['Building','India','A way to find out','Studying engineering gave me something to do with all those questions. I could build a small version of an idea and see where I’d been wrong.'],
  ['Leaving','India to France','Leaving home','After two years in my first job, I went back to being a student. This time, it meant leaving India for France.'],
- ['Grenoble','Grenoble, France','Between mountains','I traded the riverbanks of Bengal for a city surrounded by the Alps. Grenoble was home for two years while I studied artificial intelligence.'],
+ ['Grenoble','Grenoble, France','Between mountains','I spent two years in Grenoble, surrounded by the Alps, studying artificial intelligence.'],
  ['Return','Back in India','Home, again','After my master’s, I returned to India and rejoined the company where I’d started. For a while, my journey had come full circle.'],
  ['A new home','Luxembourg','Finding my feet','In 2023, I packed my bags again. In Luxembourg, I began working more closely with the people who would use the things I built.'],
  ['Today','Luxembourg','Still curious','Today I’m an AI engineer and consultant. I still ask “How does that work?” These days, I’m as curious about how people work as I am about how machines do.']
@@ -360,7 +360,7 @@ for(let i=0;i<4;i++)for(let j=-7;j<=7;j++){
 }
 for(let x=-7;x<=7;x++)for(let z=-7;z<=7;z++)pt(...chip(x*9,-19,z*9),rand()>.5?2:1,rand()*2);
 finish();
-// Globe centred over the route from Bengal to the Alps.
+// Globe centred over the route from India to the Alps.
 begin();
 function earth(lon,lat,r=175){
  const u=(lon-48)*PI/180,v=lat*PI/180;
@@ -369,7 +369,7 @@ function earth(lon,lat,r=175){
 }
 for(let lat=-75;lat<=75;lat+=15)curve(t=>earth(360*t,lat),80,0,9,.25);
 for(let lon=0;lon<360;lon+=15)curve(t=>earth(lon,180*t-90),50,1,10,.23);
-const route=t=>earth(88.37-82.65*t,22.86+22.33*t+10*sin(PI*t),175+86*sin(PI*t));
+const route=t=>earth(79-73.28*t,22+23.19*t+10*sin(PI*t),175+86*sin(PI*t));
 curve(route,100,2,2,.94);
 for(let t of [0,1]){
  let [x,y,z]=route(t);ring(x,y,z,9);pt(x,y,z,2,6)
