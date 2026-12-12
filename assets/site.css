@@ -306,3 +306,6 @@ html:not([lang=en]) #experience h2{overflow-wrap:anywhere;hyphens:auto}
 .sub footer .footlinks{justify-content:flex-start}
 @media(max-width:680px){.footlinks{justify-content:flex-start}.sub .row{margin-bottom:20px}.sub .row div{gap:12px}.sub .row a{font-size:15px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+footer.row{flex-wrap:wrap;row-gap:14px}
+footer .disclaimer{flex:0 0 100%;min-width:0;margin:0;font:400 14px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--muted);text-wrap:pretty}
