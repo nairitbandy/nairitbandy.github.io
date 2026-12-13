@@ -1,0 +1,20 @@
+.paper .matchbox{background:#121211;border:1px solid #403c36;border-radius:16px;padding:clamp(14px,3vw,26px);font:16px/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.paper .matchbox figcaption{font-weight:bold;color:#ffad6e;margin:0 0 10px}
+.matchbox input{width:20px;height:20px;vertical-align:middle;accent-color:#ff963f;margin:0 9px 0 0;cursor:pointer}
+.matchbox input:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.matchbox label{cursor:pointer;line-height:1.55;padding:10px 0;display:inline;font:600 16px/1.55 Arial,sans-serif}
+.matchbox .clause{border-radius:8px;padding:14px;background:#27221c;color:#fff4ea;margin-top:14px}
+.matchbox .enrow{background:#142932;color:#def5ff}
+.matchbox .clause b,.matchbox .mtitle{display:block;color:#ffb77a;font:600 13px/1.5 var(--mono);margin-bottom:6px}
+.matchbox .enrow b{color:#99dbff}
+.matchbox mark{background:#ffbc7f;color:#181009;padding:1px 3px}
+.matchbox .enrow mark{background:#a3dcf9}
+.matchbox .mtitle{margin-top:22px;color:#c1bdb9}
+.matchbox .pair{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid #3c3934;padding:12px 0;font:14px/1.5 var(--mono)}
+.matchbox .hit{color:#ffb77a}
+.matchbox .fromen{color:#99dbff}
+.matchbox .miss{color:#ccc8c2}
+.matchbox input:not(:checked)~.results .enabled,.matchbox input:checked~.results .disabled{display:none}
+.paper .matchbox p{font-size:15px;line-height:1.5;margin:8px 0 14px}
+.matchbox .foot{font:13px/1.4 var(--mono);color:#bfbbb8}
+@media(max-width:540px){.matchbox .pair{display:grid;gap:3px}}

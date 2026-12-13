@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self'; font-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; media-src 'self'; frame-src https://www.googletagmanager.com; worker-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Invoice, Two Languages. Which Words Will Search Find? | Nairit Bandyopadhyay</title><meta name="description" content="A French invoice appears in an English search. Follow the match back to its source, then see what changes when the language switches mid-interview."><link rel="canonical" href="https://nairitbandy.github.io/notes/multilingual-search/">
+<link rel="alternate" hreflang="en" href="https://nairitbandy.github.io/notes/multilingual-search/">
+<link rel="alternate" hreflang="fr" href="https://nairitbandy.github.io/fr/notes/multilingual-search/">
+<link rel="alternate" hreflang="de" href="https://nairitbandy.github.io/de/notes/multilingual-search/">
+<link rel="alternate" hreflang="x-default" href="https://nairitbandy.github.io/notes/multilingual-search/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/notes.css?v=1"><meta property="og:type" content="article"><meta property="og:url" content="https://nairitbandy.github.io/notes/multilingual-search/"><meta property="og:title" content="One Invoice, Two Languages. Which Words Will Search Find?"><meta property="og:description" content="A French invoice appears in an English search. Follow the match back to its source, then see what changes when the language switches mid-interview."><meta property="og:image" content="https://nairitbandy.github.io/assets/profile-en.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "One Invoice, Two Languages. Which Words Will Search Find?", "description": "A French invoice appears in an English search. Follow the match back to its source, then see what changes when the language switches mid-interview.", "author": {"@type": "Person", "name": "Nairit Bandyopadhyay", "url": "https://nairitbandy.github.io/"}, "inLanguage": "en", "datePublished": "2026-12-13", "mainEntityOfPage": "https://nairitbandy.github.io/notes/multilingual-search/"}</script><script defer src="/assets/measure.js?v=5"></script>
+<link rel="stylesheet" href="/assets/multilingual.css?v=1"></head><body class="sub paper">
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="row"><a href="/">← Nairit Bandyopadhyay</a><div><a lang="en" hreflang="en" href="/notes/multilingual-search/" aria-current="page">English</a><a lang="fr" hreflang="fr" href="/fr/notes/multilingual-search/">Français</a><a lang="de" hreflang="de" href="/de/notes/multilingual-search/">Deutsch</a></div></div>
+<main class="piece" id="content" tabindex="-1"><div class="cap"><a href="/#notes">AI Field Notes</a> / 05 / Multilingual AI · 4 min</div>
+<h1>One Invoice, Two Languages. Which Words Will Search Find?</h1><div class="by">Nairit Bandyopadhyay</div><p class="dek">A French invoice appears in an English search. Follow the match back to its source, then see what changes when the language switches mid-interview.</p><p>A reviewer in Luxembourg searches for “late payment”. One of the results is a scanned invoice in French. She opens it, looks for the English phrase and finds nothing. Has search returned the wrong document?</p>
+<p>I’d look at the highlighted passage first. If it came from an English translation, the next thing she needs is the original wording. In this example, a single French word changes what she can conclude about the payment.</p>
+<h2>Reading a scan before we know its language</h2>
+<p>A scanned invoice arrives as pixels. To identify its language from the text, we first have to read those pixels. How do we choose a language for optical character recognition (OCR) when we don’t yet know what language the supplier used?</p>
+<p>In this setup, Apache Tika calls Tesseract with the same set of twelve OCR language models for every scan. The set includes French, German and English. Once we have text, Tika assesses its language separately. That label helps the indexer choose how to store the words for search.</p>
+<p>An invoice with little more than amounts, dates and a company name can be hard to classify. When the language is unknown, the indexer keeps the extracted text in a general field. The reviewer can still try a distinctive term from the document.</p>
+<h2>Where the English words come from</h2>
+<p>For compatible document collections, an operator can run a separate translation job using a local LibreTranslate service. It translates eligible documents into English when the required language pair is available. If one passage fails, the job leaves that document unchanged. Readers won’t get half a translation presented as the whole invoice.</p>
+<p>The English copy sits alongside the French text. OpenSearch can match keywords in either version and returns excerpts from each separately. The document still appears under the French language filter. Without a translated copy, an English keyword search alone can miss it.</p>
+<figure class="matchbox"><figcaption>Try the same searches with and without a translation</figcaption>
+<input type="checkbox" id="include-en" checked aria-controls="sample-results"><label for="include-en">Include English translation</label>
+<div class="results" id="sample-results" aria-live="polite">
+<div class="clause"><b>French original</b><span lang="fr">Si un <mark>retard de paiement</mark> survient, des intérêts sont dus.</span></div>
+<div class="clause enrow enabled"><b>Machine translation</b><span lang="en">If a <mark>late payment</mark> occurs, interest is due.</span></div>
+<div class="mtitle">Search terms</div>
+<div class="pair"><span lang="fr">“retard de paiement”</span><span class="hit">Original matches</span></div>
+<div class="pair"><span lang="en">“late payment”</span><span class="fromen enabled">Translation matches</span><span class="miss disabled">No match</span></div>
+<div class="pair"><span><span lang="fr">retard</span> AND <span lang="en">interest</span></span><span class="miss">No match</span></div>
+<p class="enabled">With AND, both terms must appear in the same version. One French word and one English word split across versions won’t match.</p><p class="disabled">The French text is still searchable. The English phrase is absent.</p></div><div class="foot">Illustrative example · Source language stays French.</div></figure>
+<h2>A match is a starting point</h2>
+<p>The word to check is <strong>si</strong>, meaning “if”. The invoice describes what happens if payment is late. It gives us no evidence that the customer missed the deadline. To establish that, I’d compare the due date with the date the payment was received.</p>
+<p>There’s another reason to keep the original close. The system also builds embeddings, numerical representations of passages used to find similar text. It builds them from the original wording. Adding an English translation gives keyword search another way in without changing the French passage represented by the vector.</p>
+<h2>What changes when people switch languages?</h2>
+<p>Imagine the reviewer asks in English, “Was the invoice paid late?” The supplier replies in French, “Non, c’était une condition standard.” A single language setting for the whole recording is a poor fit for this exchange.</p>
+<p>For an interview marked as English and French, the system first estimates when each person speaks. For each turn, Whisper scores the languages and the system chooses the more likely of the two declared languages. It transcribes the turn in that language and keeps its timestamp. The reviewer can replay the reply in French and check the wording.</p>
+<p>I’d pay special attention to a one-word reply like “non”. There’s little audio to identify the language. A switch halfway through the same speaker’s sentence can also escape a decision made once per turn. Both are good reasons to keep the audio within reach.</p>
+<h2>How I’d test this with a review team</h2>
+<p>I’d give two reviewers the same invoice, one with the English translation available and one without. Can each find the clause, identify which version matched and explain what the original establishes? Then I’d ask them to locate the supplier’s reply in the recording. A missed search result, a misleading translation and a misheard answer each need a different fix.</p>
+<div class="lesson"><div class="cap">Takeaway</div><p>Show the language of the source and the language of the match. Give the reader a direct route back to the original words.</p></div>
+<a class="turn" href="/#notes">← AI Field Notes</a></main><footer id="contact" class="row"><a class="brand" href="/">Nairit Bandyopadhyay<small>AI Engineer &amp; Consultant · Luxembourg</small></a><div class="footlinks"><a href="/privacy/">Privacy</a><a href="https://github.com/dreamer-1996" rel="me">GitHub</a><button type="button" id="privacy" hidden aria-controls="consent">Analytics settings</button><a class="linkedin" href="https://www.linkedin.com/in/nairitbandy/">LinkedIn <svg aria-hidden="true" class="arr"><use href="#arrow"></use></svg></a></div><small class="disclaimer" data-nosnippet>All views expressed on this site are my own and do not represent those of my employer.</small></footer><aside id="consent" aria-labelledby="consent-title" hidden data-nosnippet>
+<strong id="consent-title">Allow Google Analytics cookies?</strong><button id="dismiss" aria-label="Close">×</button>
+<p>With your permission, I use Google Analytics cookies for up to 90 days to count visits and returning browsers, see approximate location and language, and measure LinkedIn clicks, video viewing and story progress. No advertising. Change your choice in the footer. <a href="https://policies.google.com/privacy" rel="noreferrer">Google privacy policy</a></p>
+<p><a href="https://www.cloudflare.com/web-analytics/" rel="noreferrer">Cloudflare</a> separately measures page views and load times without cookies. Your choice below applies to Google Analytics. <a href="/privacy/">Privacy</a></p>
+<div><button id="decline">Decline</button><button id="allow">Allow</button></div></aside>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"8d4fb0f96fe544a887c0fd16184e5ed3"}'></script>
+
+</body></html>
