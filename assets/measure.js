@@ -69,9 +69,9 @@
   tag('event',name);if(once)seen.add(name)
  }
  document.querySelectorAll('a.linkedin').forEach(el=>el.addEventListener('click',()=>send('linkedin_click')));
- film.addEventListener('playing',()=>send('vera_start',true));
- film.addEventListener('timeupdate',()=>{if(!film.paused&&film.duration>0&&film.currentTime>=film.duration/2)send('vera_halfway',true)});
- film.addEventListener('ended',()=>send('vera_complete',true));
+ film?.addEventListener('playing',()=>send('vera_start',true));
+ film?.addEventListener('timeupdate',()=>{if(!film.paused&&film.duration>0&&film.currentTime>=film.duration/2)send('vera_halfway',true)});
+ film?.addEventListener('ended',()=>send('vera_complete',true));
  let began=false;
  window.addEventListener('storyChapter',e=>{
   if(!enabled)return;

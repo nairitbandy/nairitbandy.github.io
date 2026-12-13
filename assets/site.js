@@ -6,7 +6,7 @@ const tr=key=>words.get(key)?.[languages.indexOf(language)]??key;
 picker.value=language;
 picker.addEventListener('change',()=>{
  const path=picker.value==='en'?'/':'/'+picker.value+'/';
- const section=['usage','contact','education','experience','about','engineering'].map(id=>document.getElementById(id)).find(el=>!el.hidden&&el.getBoundingClientRect().top<=innerHeight*.35);
+ const section=['usage','contact','notes','education','experience','about','engineering'].map(id=>document.getElementById(id)).find(el=>!el.hidden&&el.getBoundingClientRect().top<=innerHeight*.35);
  const hash=section?'#'+section.id:'';
  if(section){
   const pos=section.getBoundingClientRect();
