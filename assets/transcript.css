@@ -1,0 +1,45 @@
+.paper .guide{--cyan:#98d9fa;--gold:#ffae72;--edge:#413e38}
+.guide .diagram{border:1px solid var(--edge);background:#121211;border-radius:16px;padding:clamp(13px,3vw,26px);font:16px/1.45 Arial,sans-serif;overflow-wrap:anywhere}
+.guide .diagram figcaption{margin:0 0 20px;color:var(--gold);font:600 13px/1.5 var(--mono);letter-spacing:.045em}
+.guide .zone{padding:14px;border:1px dashed #7b7264;border-radius:12px;text-align:center;background:radial-gradient(#39362f 1px,transparent 1px) 0 0/14px 14px}
+.guide .zone>span,.guide .stamp{display:block;font:12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#d4cbbf;margin-bottom:12px}
+.guide .station{border:1px solid #554d44;background:#201e1b;color:white;padding:13px;border-radius:9px;display:flex;align-items:center;text-align:left;gap:14px}
+.guide .station svg{flex:none;color:var(--gold)}
+.guide .station span{display:block;font-size:14px;color:#d0c8bf;margin-top:3px}
+.guide .wire{display:flex;gap:20px;align-items:center;justify-content:center;padding:8px 0;font:14px/1.4 var(--mono)}
+.guide .wire i{font-style:normal;color:var(--gold)}
+.guide .wire i+i{color:var(--cyan)}
+.guide .server{background:#121211;border-radius:12px;padding:14px;border:1px solid #95603f}
+.guide .duo{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.guide .duo div{border-radius:8px;padding:10px 6px;background:#31271f;color:#ffd2ae}
+.guide .duo div+div{background:#192a32;color:#b1e3ff}
+.guide .duo small{display:block;color:inherit;font:14px/1.45 Arial,sans-serif}
+.guide .diagram .hint{font-size:15px;line-height:1.55;color:#c6c1b9;margin:14px 0 0}
+.guide .times{display:flex;justify-content:space-between;font:13px/1.5 var(--mono);color:#c6c1b9}
+.guide .waves{display:block;width:100%;margin:6px auto 16px}
+.guide .trackrow{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0 18px;font-size:16px}
+.guide .trackrow div{padding:12px;background:#262523;border-top:2px solid #92897c;border-radius:2px 2px 8px 8px}
+.guide .voices div:first-child{background:#33251b;color:#ffc595;border-color:var(--orange)}
+.guide .voices div:last-child{background:#142c39;color:#bce5fa;border-color:var(--cyan)}
+.guide .voice{font:600 14px/1.6 var(--mono);display:block;margin-bottom:3px}
+.guide .sheet{background:#f9f6ec;color:#232220;border-radius:6px;padding:clamp(14px,4vw,27px);box-shadow:0 4px 0 #afa897}
+.guide .sheet .stamp{color:#665c50;border-bottom:1px solid #c5bdb1;padding-bottom:10px}
+.guide .sheet p{font:18px/1.65 Georgia,serif;margin:13px 0 0}
+.guide .sheet b{display:block;font:600 13px/1.7 var(--mono);color:#504a40}
+.guide mark{background:#94d1ff;color:#111;padding:1px 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.guide mark.unsure{background:#ffe366;text-decoration:underline 2px;text-underline-offset:3px}
+.guide .key{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;margin-top:20px}
+.guide .key mark{font:600 14px/1.5 var(--mono);padding:2px 6px}
+.guide details{border:1px solid var(--edge);border-radius:10px;padding:0 18px;margin:24px 0}
+.guide summary{text-transform:none;letter-spacing:0;font:600 17px/1.45 Arial,sans-serif;color:var(--gold);border:0}
+.guide details[open] p{display:block;font-size:16px}
+.guide pre{font:14px/1.65 var(--mono);overflow:auto;background:#181818;padding:14px;border-radius:7px;color:#ffd2ae}
+.guide code{overflow-wrap:anywhere}
+.guide strong{color:#fff}
+.guide .sources{font-size:15px;margin-top:32px}
+@media(max-width:520px){.guide .zone,.guide .server{padding:9px}.guide .station{padding:10px;gap:8px}.guide .station svg{width:25px}.guide .wire{gap:10px;font-size:12px}.guide .trackrow div{font-size:15px;padding:8px}.guide .duo{grid-template-columns:1fr}.guide .key{grid-template-columns:1fr;justify-items:start;gap:6px}.guide .voice{font-size:12px}.guide .trackrow.voices{grid-template-columns:1fr}}
+.guide .sheet p{color:#232220}
+.guide .duo small{margin:4px 0 0}
+.guide .trackrow.voices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.guide .trackrow.voices:last-of-type{hyphens:auto}
+@media(max-width:520px){.guide .trackrow.voices:last-of-type{grid-template-columns:1fr}}
