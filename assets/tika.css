@@ -1,0 +1,18 @@
+.paper .pdfdemo{padding:clamp(12px,3vw,25px);background:#121211;border:1px solid #393734;border-radius:16px;overflow-wrap:anywhere}
+.paper .pdfdemo figcaption{font-weight:bold;color:#ffaf74;margin:0 0 15px}
+.pdfdemo details{background:#1b1b19;border:1px solid #40403e;border-radius:10px;margin-bottom:10px;overflow:hidden}
+.pdfdemo details[open]{border-color:#ad7040}
+.pdfdemo summary,.pdfdemo details[open] summary{font:600 16px/1.35 Arial,sans-serif;letter-spacing:0;border:0;text-transform:none;padding:14px;gap:12px}
+.pdfdemo summary:focus-visible{outline-offset:-4px}
+.pdfdemo summary b{color:#ffac6a;font:14px var(--mono)}
+.pdfdemo summary:after{margin-left:auto}
+.pdfdemo .compare{display:grid;grid-template-columns:1fr 1fr;padding:0 14px;gap:12px}
+.pdfdemo .compare>div{border-radius:6px;padding:14px;font:16px/1.55 Georgia,serif;color:#262321;background:#faf5eb}
+.pdfdemo .compare>div+div{background:#112a30;color:#b8e4ed;font:15px/1.55 var(--mono)}
+.pdfdemo .compare span{display:block;font:600 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px;border-bottom:1px solid;padding-bottom:7px}
+.pdfdemo .compare i{display:block;width:fit-content;margin:10px 0 0;transform:rotate(-4deg);border:2px solid;color:#974132;text-transform:uppercase;font:700 14px/1.25 var(--mono);padding:3px 7px}
+.paper .pdfdemo details[open] p{display:block;margin:14px;font:16px/1.55 Arial,sans-serif}
+.pdfdemo p b{display:block;color:#ffaf74;margin-bottom:4px}
+.pdfdemo .foot{font:13px/1.5 var(--mono);color:#bfbbb8}
+@media(max-width:540px){.pdfdemo .compare{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.pdfdemo details[open] .compare{animation:revealpage .3s ease-out}@keyframes revealpage{from{opacity:.3;transform:translateY(-5px)}}}
